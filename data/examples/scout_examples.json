@@ -2663,6 +2663,79 @@
       "id": "scout-auto-149",
       "source": "auto",
       "timestamp": "2026-10-17"
+    },
+    {
+      "name": "Auto: afrog (go)",
+      "tags": [
+        "go",
+        "afrog"
+      ],
+      "build_system": "go",
+      "repo_name": "afrog",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/afrog",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ./cmd/afrog"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful afrog build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-11-28",
+      "id": "scout-auto-150"
+    },
+    {
+      "name": "Auto: Nping (cargo)",
+      "tags": [
+        "cargo",
+        "Nping"
+      ],
+      "build_system": "cargo",
+      "repo_name": "Nping",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update && apk add musl-dev && rustup target add riscv64gc-unknown-linux-musl"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cargo build --release"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful Nping build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-11-28",
+      "id": "scout-auto-151"
     }
   ]
 }

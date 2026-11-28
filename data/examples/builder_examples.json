@@ -2115,6 +2115,64 @@
       "id": "builder-auto-152",
       "source": "auto",
       "timestamp": "2026-10-17"
+    },
+    {
+      "name": "Auto: afrog build execution",
+      "tags": [
+        "go",
+        "afrog"
+      ],
+      "build_system": "go",
+      "repo_name": "afrog",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ./cmd/afrog"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from afrog.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-11-28",
+      "id": "builder-auto-153"
+    },
+    {
+      "name": "Auto: Nping build execution",
+      "tags": [
+        "cargo",
+        "Nping"
+      ],
+      "build_system": "cargo",
+      "repo_name": "Nping",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update && apk add musl-dev && rustup target add riscv64gc-unknown-linux-musl"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cargo build --release"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from Nping.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-11-28",
+      "id": "builder-auto-154"
     }
   ]
 }

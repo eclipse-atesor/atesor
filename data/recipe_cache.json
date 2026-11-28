@@ -59405,6 +59405,332 @@
           "source_commit": "79299dce87b0085db0f2f4ef3e9c52cccb49f514"
         }
       }
+    },
+    "Nping": {
+      "debian-riscv64": {
+        "repo_url": "https://github.com/hanshuaikang/Nping",
+        "build_system": "cargo",
+        "architecture": "riscv64",
+        "sandbox": "debian-riscv64",
+        "last_built": "2026-11-28T03:16:16.454535",
+        "build_plan": {
+          "phases": [
+            {
+              "name": "setup",
+              "commands": [
+                "apt-get update && apt-get install -y --no-install-recommends rust"
+              ]
+            },
+            {
+              "name": "build",
+              "commands": [
+                "cargo build --release"
+              ]
+            }
+          ]
+        },
+        "dependencies": [],
+        "patches": [],
+        "artifacts": [
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/nbping",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/anyhow-a9f59e23dc1110cd/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/anyhow-a9f59e23dc1110cd/build_script_build-a9f59e23dc1110cd",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/httparse-a3da147fcd8dfede/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/httparse-a3da147fcd8dfede/build_script_build-a3da147fcd8dfede",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/libc-caf7f8aec90affc2/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/libc-caf7f8aec90affc2/build_script_build-caf7f8aec90affc2",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/lock_api-5090a31c09ce97bb/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/lock_api-5090a31c09ce97bb/build_script_build-5090a31c09ce97bb",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/parking_lot_core-d64035019fd0e6b2/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/parking_lot_core-d64035019fd0e6b2/build_script_build-d64035019fd0e6b2",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/paste-2d4a3aefdc03439a/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/paste-2d4a3aefdc03439a/build_script_build-2d4a3aefdc03439a",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/proc-macro2-71db86c35d585ba7/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/proc-macro2-71db86c35d585ba7/build_script_build-71db86c35d585ba7",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/prometheus-dee389e25dc4f30c/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/prometheus-dee389e25dc4f30c/build_script_build-dee389e25dc4f30c",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/protobuf-e15d45234f113a9f/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/protobuf-e15d45234f113a9f/build_script_build-e15d45234f113a9f",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/rustix-26753e7e85993bd3/build-script-build",
+            "role": "primary"
+          }
+        ],
+        "build_duration_seconds": 1673.2,
+        "recipe_file": "output/Nping_recipe.md",
+        "recipe_markdown": "# RISC-V Porting Recipe: Nping\n\nThe build commands succeeded. Artifact verification: verified: 46 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends rust\n```\n\n### build\n```bash\ncargo build --release\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/nbping`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/anyhow-a9f59e23dc1110cd/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/anyhow-a9f59e23dc1110cd/build_script_build-a9f59e23dc1110cd`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/httparse-a3da147fcd8dfede/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/httparse-a3da147fcd8dfede/build_script_build-a3da147fcd8dfede`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/libc-caf7f8aec90affc2/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/libc-caf7f8aec90affc2/build_script_build-caf7f8aec90affc2`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/lock_api-5090a31c09ce97bb/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/lock_api-5090a31c09ce97bb/build_script_build-5090a31c09ce97bb`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/parking_lot_core-d64035019fd0e6b2/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/parking_lot_core-d64035019fd0e6b2/build_script_build-d64035019fd0e6b2`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/paste-2d4a3aefdc03439a/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/paste-2d4a3aefdc03439a/build_script_build-2d4a3aefdc03439a`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/proc-macro2-71db86c35d585ba7/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/proc-macro2-71db86c35d585ba7/build_script_build-71db86c35d585ba7`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/prometheus-dee389e25dc4f30c/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/prometheus-dee389e25dc4f30c/build_script_build-dee389e25dc4f30c`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/protobuf-e15d45234f113a9f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/protobuf-e15d45234f113a9f/build_script_build-e15d45234f113a9f`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustix-26753e7e85993bd3/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustix-26753e7e85993bd3/build_script_build-26753e7e85993bd3`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustversion-2566f143f37aae25/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustversion-2566f143f37aae25/build_script_build-2566f143f37aae25`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde-f83b6a714acf1967/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde-f83b6a714acf1967/build_script_build-f83b6a714acf1967`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde_core-5ceb9445e402ea69/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde_core-5ceb9445e402ea69/build_script_build-5ceb9445e402ea69`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/signal-hook-9e80afbf9a626279/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/signal-hook-9e80afbf9a626279/build_script_build-9e80afbf9a626279`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-0ee4ae404fa0c3b6/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-0ee4ae404fa0c3b6/build_script_build-0ee4ae404fa0c3b6`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-43575b16e31fa233/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-43575b16e31fa233/build_script_build-43575b16e31fa233`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libclap_derive-6fa0d8d2e1d261e9.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libdarling_macro-bdc0157aeefe0495.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libindoc-3a913e81f2dfb6d6.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libinstability-a103a980282286f1.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/liblazy_regex_proc_macros-1c3b506c47a9ac24.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libpaste-c8be45d4110f26d4.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/librustversion-63639c58f0d9514f.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libserde_derive-4ee143dbdd7a81eb.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libstrum_macros-42618250c609c9a5.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libthiserror_impl-10f4256be4afd95e.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libthiserror_impl-f95bd229256c834b.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libtokio_macros-0be1586cf41cd06f.so`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/deps/nbping-63988141d1591ddf`\n\n\n**Artifact verification:** verified: 46 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: the build ran 27 minutes; a batch run tests builds of 10 minutes or less\n",
+        "verification": {
+          "status": "verified",
+          "reason": "46 riscv64 ELF build output(s) verified by header",
+          "source_commit": "a0371cc7210f9a6e15e1a314b80419acb01d3e12"
+        },
+        "layout": {
+          "has_main": false
+        }
+      },
+      "alpine-riscv64": {
+        "repo_url": "https://github.com/hanshuaikang/Nping",
+        "build_system": "cargo",
+        "architecture": "riscv64",
+        "sandbox": "alpine-riscv64",
+        "last_built": "2026-11-28T02:30:05.561780",
+        "build_plan": {
+          "phases": [
+            {
+              "name": "setup",
+              "commands": [
+                "apk update && apk add musl-dev && rustup target add riscv64gc-unknown-linux-musl"
+              ]
+            },
+            {
+              "name": "build",
+              "commands": [
+                "cargo build --release"
+              ]
+            }
+          ]
+        },
+        "dependencies": [],
+        "patches": [],
+        "artifacts": [
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/nbping",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/anyhow-7e7c629893120258/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/anyhow-7e7c629893120258/build_script_build-7e7c629893120258",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/httparse-0f622f3ab31c3209/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/httparse-0f622f3ab31c3209/build_script_build-0f622f3ab31c3209",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/libc-d5c066e763f9d886/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/libc-d5c066e763f9d886/build_script_build-d5c066e763f9d886",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/lock_api-d19861e28db52200/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/lock_api-d19861e28db52200/build_script_build-d19861e28db52200",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/parking_lot_core-042ab7f9c39c17c0/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/parking_lot_core-042ab7f9c39c17c0/build_script_build-042ab7f9c39c17c0",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/paste-2b164cfe7d83a560/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/paste-2b164cfe7d83a560/build_script_build-2b164cfe7d83a560",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/proc-macro2-5967dbc679477a5d/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/proc-macro2-5967dbc679477a5d/build_script_build-5967dbc679477a5d",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/prometheus-9464382890848b33/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/prometheus-9464382890848b33/build_script_build-9464382890848b33",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/protobuf-b129cef53fca8912/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/protobuf-b129cef53fca8912/build_script_build-b129cef53fca8912",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/Nping/target/release/build/rustix-43e3e3c57a44d691/build-script-build",
+            "role": "primary"
+          }
+        ],
+        "build_duration_seconds": 1551.0,
+        "recipe_file": "output/Nping_recipe.md",
+        "recipe_markdown": "# RISC-V Porting Recipe: Nping\n\nThe build commands succeeded. Artifact verification: verified: 46 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napk update && apk add musl-dev && rustup target add riscv64gc-unknown-linux-musl\n```\n\n### build\n```bash\ncargo build --release\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/nbping`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/anyhow-7e7c629893120258/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/anyhow-7e7c629893120258/build_script_build-7e7c629893120258`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/httparse-0f622f3ab31c3209/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/httparse-0f622f3ab31c3209/build_script_build-0f622f3ab31c3209`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/libc-d5c066e763f9d886/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/libc-d5c066e763f9d886/build_script_build-d5c066e763f9d886`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/lock_api-d19861e28db52200/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/lock_api-d19861e28db52200/build_script_build-d19861e28db52200`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/parking_lot_core-042ab7f9c39c17c0/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/parking_lot_core-042ab7f9c39c17c0/build_script_build-042ab7f9c39c17c0`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/paste-2b164cfe7d83a560/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/paste-2b164cfe7d83a560/build_script_build-2b164cfe7d83a560`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/proc-macro2-5967dbc679477a5d/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/proc-macro2-5967dbc679477a5d/build_script_build-5967dbc679477a5d`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/prometheus-9464382890848b33/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/prometheus-9464382890848b33/build_script_build-9464382890848b33`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/protobuf-b129cef53fca8912/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/protobuf-b129cef53fca8912/build_script_build-b129cef53fca8912`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustix-43e3e3c57a44d691/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustix-43e3e3c57a44d691/build_script_build-43e3e3c57a44d691`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustversion-3b52b6630599d27f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/rustversion-3b52b6630599d27f/build_script_build-3b52b6630599d27f`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde-8d7a9d36900110c6/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde-8d7a9d36900110c6/build_script_build-8d7a9d36900110c6`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde_core-bb388f8c1d12c607/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/serde_core-bb388f8c1d12c607/build_script_build-bb388f8c1d12c607`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/signal-hook-c94b8a3fa9f15639/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/signal-hook-c94b8a3fa9f15639/build_script_build-c94b8a3fa9f15639`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-0df512f4a6234973/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-0df512f4a6234973/build_script_build-0df512f4a6234973`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-83ae650752ea4961/build-script-build`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/build/thiserror-83ae650752ea4961/build_script_build-83ae650752ea4961`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libclap_derive-651403b20efb1ec1.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libdarling_macro-f837454ff96a1bbd.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libindoc-b55b7a10aed3d869.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libinstability-74b53ba5291e3574.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/liblazy_regex_proc_macros-efb423f2b8994eb2.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libpaste-0942d3306eee8a86.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/librustversion-2ef66e207ab8a48a.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libserde_derive-22ccded87d5edb70.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libstrum_macros-9be7422e7ddca352.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libthiserror_impl-dd13988b8aba9c3a.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libthiserror_impl-f0745551b00a8ccc.so`\n- **library_shared** (riscv64): `/workspace/repos/Nping/target/release/deps/libtokio_macros-3d8183e5fadec4f4.so`\n- **binary** (riscv64): `/workspace/repos/Nping/target/release/deps/nbping-b30a62e3d083b413`\n\n\n**Artifact verification:** verified: 46 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: the build ran 21 minutes; a batch run tests builds of 10 minutes or less\n",
+        "verification": {
+          "status": "verified",
+          "reason": "46 riscv64 ELF build output(s) verified by header",
+          "source_commit": "a0371cc7210f9a6e15e1a314b80419acb01d3e12"
+        },
+        "layout": {
+          "has_main": false
+        }
+      }
+    },
+    "afrog": {
+      "debian-riscv64": {
+        "repo_url": "https://github.com/zan8in/afrog",
+        "build_system": "go",
+        "architecture": "riscv64",
+        "sandbox": "debian-riscv64",
+        "last_built": "2026-11-28T02:47:42.538199",
+        "build_plan": {
+          "phases": [
+            {
+              "name": "setup",
+              "commands": [
+                "apt-get update && apt-get install -y --no-install-recommends git"
+              ]
+            },
+            {
+              "name": "go_prepare_build",
+              "commands": [
+                "go build -buildvcs=false ./cmd/afrog"
+              ]
+            }
+          ]
+        },
+        "dependencies": [],
+        "patches": [],
+        "artifacts": [
+          {
+            "type": "binary",
+            "path": "/workspace/repos/afrog/afrog",
+            "role": "primary"
+          }
+        ],
+        "build_duration_seconds": 2263.4,
+        "recipe_file": "output/afrog_recipe.md",
+        "recipe_markdown": "# RISC-V Porting Recipe: afrog\n\nThe build commands succeeded. Artifact verification: verified: 1 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n### go_prepare_build\n```bash\ngo build -buildvcs=false ./cmd/afrog\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/afrog/afrog`\n\n\n**Artifact verification:** verified: 1 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: disabled, or no time left in the run budget\n",
+        "verification": {
+          "status": "verified",
+          "reason": "1 riscv64 ELF build output(s) verified by header",
+          "source_commit": "1060950236c0c1724dba06502ece4c7af37feb5f"
+        },
+        "layout": {
+          "has_main": true,
+          "main_path": "./cmd/afrog",
+          "module_dir": "",
+          "has_cgo": false
+        }
+      }
     }
   }
 }
