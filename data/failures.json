@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "packages": {
+    "go-containerregistry": {
+      "alpine-riscv64": {
+        "go: inconsistent vendoring in <path>:": [
+          {
+            "strategy": "Regenerate vendor directory to sync with go.mod replacements",
+            "commands": [
+              "go mod vendor"
+            ],
+            "error_after": "go: inconsistent vendoring in <path>:",
+            "date": "2026-12-01"
+          }
+        ]
+      }
+    },
+    "gomuks": {
+      "alpine-riscv64": {
+        "imports encoding/json/jsontext: build constraints exclude all go files in <path>": [
+          {
+            "strategy": "Install nodejs/npm and build frontend to generate dist/ directory for go:embed",
+            "commands": [
+              "apk update",
+              "apk add nodejs npm",
+              "cd web && npm install"
+            ],
+            "error_after": "imports encoding/json/jsontext: build constraints exclude all Go files in /usr/local/go/src/encoding/json/jsontext",
+            "date": "2026-12-01"
+          }
+        ]
+      }
+    }
+  }
+}
