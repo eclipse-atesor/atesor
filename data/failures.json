@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "packages": {
+    "miniserve": {
+      "alpine-riscv64": {
+        "error: command line: unrecognized option 'y'": [
+          {
+            "strategy": "Fix apk add command syntax - replace -y with --no-cache",
+            "commands": [
+              "apk add --no-cache build-base pkgconf openssl-dev zlib-dev brotli-dev zstd-dev musl-dev"
+            ],
+            "error_after": "ERROR: command line: unrecognized option 'y'",
+            "date": "2026-12-05"
+          }
+        ]
+      }
+    }
+  }
+}
