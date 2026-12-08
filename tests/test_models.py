@@ -381,20 +381,14 @@ class TestCostForUsage(unittest.TestCase):
     """Tests for real token-based cost computation."""
 
     def test_free_slug_costs_zero(self) -> None:
-        from src.models import cost_for_usage
-
         self.assertEqual(
             cost_for_usage("qwen/qwen3-coder:free", 100000, 50000), 0.0
         )
 
     def test_free_router_costs_zero(self) -> None:
-        from src.models import cost_for_usage
-
         self.assertEqual(cost_for_usage("openrouter/free", 1000, 1000), 0.0)
 
     def test_paid_model_priced_from_table(self) -> None:
-        from src.models import cost_for_usage
-
         self.assertAlmostEqual(cost_for_usage("gpt-4o", 1_000_000, 0), 2.50)
         self.assertAlmostEqual(
             cost_for_usage("gpt-4o-mini", 0, 1_000_000), 0.60
@@ -402,20 +396,14 @@ class TestCostForUsage(unittest.TestCase):
 
     def test_unknown_paid_model_uses_conservative_default(self) -> None:
         """Unlisted paid models over-count rather than bill as free."""
-        from src.models import cost_for_usage
-
         cost = cost_for_usage("some/unknown-model", 1_000_000, 0)
         self.assertGreater(cost, 0.0)
 
     def test_negative_tokens_clamped(self) -> None:
-        from src.models import cost_for_usage
-
         self.assertEqual(cost_for_usage("gpt-4o", -5, -5), 0.0)
 
     def test_claude_cache_tokens_use_cache_prices(self) -> None:
         """A cache read bills 0.1x and a cache write 1.25x of the input."""
-        from src.models import cost_for_usage
-
         # 1M input tokens: 600K read, 300K written, 100K plain.
         cost = cost_for_usage(
             "claude-sonnet-5-5", 1_000_000, 0, 600_000, 300_000
@@ -427,8 +415,6 @@ class TestCostForUsage(unittest.TestCase):
         )
 
     def test_other_models_bill_cache_tokens_in_full(self) -> None:
-        from src.models import cost_for_usage
-
         self.assertAlmostEqual(
             cost_for_usage("gpt-4o", 1_000_000, 0, 900_000, 0), 2.50
         )

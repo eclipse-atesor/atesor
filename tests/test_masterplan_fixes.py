@@ -25,14 +25,26 @@ No test here runs Docker, the network, or an LLM.
 
 from __future__ import annotations
 
+import atexit
 import importlib.util
 import os
 import pathlib
 import re
+import shutil
 import tempfile
 
 _REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 _SCRATCH_ROOT = _REPO_ROOT / "workspace" / "test_masterplan_fixes"
+_CREATED_SCRATCH_DIRS: list[str] = []
+
+
+def _cleanup_created_scratch_dirs() -> None:
+    """Remove only the temp trees created by this test process."""
+    while _CREATED_SCRATCH_DIRS:
+        shutil.rmtree(_CREATED_SCRATCH_DIRS.pop(), ignore_errors=True)
+
+
+atexit.register(_cleanup_created_scratch_dirs)
 
 
 def _dockerfile_pins(name: str) -> dict:
@@ -67,6 +79,7 @@ def _mkrepo(paths) -> str:
     """Create a temp repo tree containing ``paths`` (relative files)."""
     _SCRATCH_ROOT.mkdir(parents=True, exist_ok=True)
     root = tempfile.mkdtemp(dir=_SCRATCH_ROOT)
+    _CREATED_SCRATCH_DIRS.append(root)
     for rel in paths:
         full = os.path.join(root, rel)
         os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -358,8 +371,6 @@ class TestRepoNameDerivation:
 
     def test_result_is_always_shell_safe(self) -> None:
         """The key is interpolated into rm -rf / cd / git clone."""
-        import re
-
         from src.state import derive_repo_name
 
         for url in (

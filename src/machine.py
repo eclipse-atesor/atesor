@@ -1640,13 +1640,3 @@ def describe_rules(profile: MachineProfile) -> List[str]:
     if profile.kind == "native":
         lines.append(f"QEMU model:  --emulate-cpu '{qemu_cpu_for(profile)}'")
     return lines
-
-
-def tune_names(compilers: Sequence[str]) -> List[str]:
-    """Return the tune candidates, for tests and documentation.
-
-    ``compilers`` is accepted and ignored: the candidate list is the
-    static core table.
-    """
-    del compilers
-    return list(TUNE_CANDIDATES)

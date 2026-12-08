@@ -520,10 +520,6 @@ class TestArtifactScannerRun(unittest.TestCase):
         self.assertFalse(execute.call_args.kwargs["validate"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestExpectedNamesFromPaths(unittest.TestCase):
     """A path the analyst names gives its file name."""
 
@@ -536,3 +532,7 @@ class TestExpectedNamesFromPaths(unittest.TestCase):
             ),
             ["fping", "tool"],
         )
+
+
+if __name__ == "__main__":
+    unittest.main()

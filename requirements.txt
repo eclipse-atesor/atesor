@@ -2,7 +2,6 @@
 # Python 3.10+
 
 # Core LangChain/LangGraph
-langchain>=0.1.0
 langchain-core>=0.1.0
 langchain-openai>=0.0.5
 langchain-google-genai>=0.0.6
@@ -23,7 +22,6 @@ requests>=2.31.0
 
 # Development
 pytest>=7.4.0
-pytest-asyncio>=0.21.0
 black>=23.0.0
 flake8>=6.0.0
 

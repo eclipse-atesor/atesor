@@ -547,10 +547,6 @@ class TestFixLoopStopRules(unittest.TestCase):
         self.assertIn(("fix_node", "build_node"), targets)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestEscalatedRouting(unittest.TestCase):
     """ESCALATED (a crashed node) must end the run, not loop back."""
 
@@ -649,3 +645,7 @@ class TestStopRuleComparesErrorLines(unittest.TestCase):
         line = "Build command failed: make -j4 (exit 2) - a.c:1: error: x\n"
         before = line + "make[1]: *** Waiting for unfinished jobs....\n"
         self.assertTrue(_fix_loop_stop_reason(self._state(before, line)))
+
+
+if __name__ == "__main__":
+    unittest.main()

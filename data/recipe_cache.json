@@ -13198,69 +13198,6 @@
         }
       }
     },
-    "cli": {
-      "debian-riscv64": {
-        "repo_url": "https://github.com/hetznercloud/cli",
-        "build_system": "go",
-        "architecture": "riscv64",
-        "sandbox": "debian-riscv64",
-        "last_built": "2026-07-07T06:41:07.964565",
-        "build_plan": {
-          "phases": [
-            {
-              "name": "setup",
-              "commands": [
-                "apt-get update && apt-get install -y --no-install-recommends git"
-              ]
-            },
-            {
-              "name": "go_prepare_build",
-              "commands": [
-                "go mod tidy",
-                "go build -buildvcs=false ./cmd/hcloud"
-              ]
-            }
-          ]
-        },
-        "dependencies": [],
-        "patches": [],
-        "artifacts": [
-          {
-            "type": "binary",
-            "path": "/workspace/repos/cli/hcloud",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/cli/scripts/completions.sh",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/cli/scripts/check-release-error.sh",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/cli/hcloud",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/cli/scripts/completions.sh",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/cli/scripts/check-release-error.sh",
-            "role": "primary"
-          }
-        ],
-        "build_duration_seconds": 1229.7,
-        "recipe_file": "output/cli_recipe.md",
-        "recipe_markdown": "# RISC-V Porting Recipe: cli\n\nBuild succeeded.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n### go_prepare_build\n```bash\ngo mod tidy\ngo build -buildvcs=false ./cmd/hcloud\n```\n\n### Build Artifacts Generated\n\n- **binary** (RISC-V): `/workspace/repos/cli/hcloud`\n- **binary** (None): `/workspace/repos/cli/scripts/completions.sh`\n- **binary** (None): `/workspace/repos/cli/scripts/check-release-error.sh`\n- **binary** (RISC-V): `/workspace/repos/cli/hcloud`\n- **binary** (None): `/workspace/repos/cli/scripts/completions.sh`\n- **binary** (None): `/workspace/repos/cli/scripts/check-release-error.sh`\n\n"
-      }
-    },
     "cloudflared": {
       "debian-riscv64": {
         "repo_url": "https://github.com/cloudflare/cloudflared",
@@ -38202,51 +38139,6 @@
         "build_duration_seconds": 2449.3,
         "recipe_file": "output/k9s_recipe.md",
         "recipe_markdown": "## Executive Summary\nStatus: success\nThe k9s project builds cleanly for RISC-V (riscv64) with no source modifications, as it is written in portable Go and compiles via the standard Go toolchain.\n\n## Prerequisites\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n## Build Instructions\n```bash\ngo mod tidy\n```\n\n```bash\ngo build -buildvcs=false .\n```\n\n## Architecture Notes\nNo architecture-specific changes were required because the codebase is generic, portable Go.\n\n## Verification\nConfirm the produced `k9s` binary is targeting RISC-V using the commands below:\n\n```bash\nfile /workspace/repos/k9s/k9s\n```\n\n```bash\nreadelf -h /workspace/repos/k9s/k9s\n```\n\n## Known Issues & Recommendations\nNo portability issues or upstream contributions are needed, as the build is generic and the bundled plugins are architecture-independent scripts."
-      }
-    },
-    "CLI": {
-      "debian-riscv64": {
-        "repo_url": "https://github.com/Picocrypt/CLI",
-        "build_system": "go",
-        "architecture": "riscv64",
-        "sandbox": "debian-riscv64",
-        "last_built": "2026-07-09T05:28:49.707401",
-        "build_plan": {
-          "phases": [
-            {
-              "name": "setup",
-              "commands": [
-                "apt-get update && apt-get install -y --no-install-recommends git"
-              ]
-            },
-            {
-              "name": "go_prepare_build",
-              "commands": [
-                "cd picocrypt && go mod tidy",
-                "go build -buildvcs=false ."
-              ]
-            }
-          ]
-        },
-        "dependencies": [],
-        "patches": [
-          "Create a minimal Go module and a trivial main package so that `go build -buildvcs=false .` succeeds."
-        ],
-        "artifacts": [
-          {
-            "type": "binary",
-            "path": "/workspace/repos/CLI/cli",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/CLI/cli",
-            "role": "primary"
-          }
-        ],
-        "build_duration_seconds": 338.1,
-        "recipe_file": "output/CLI_recipe.md",
-        "recipe_markdown": "# RISC-V Porting Recipe: CLI\n\nBuild succeeded.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n### go_prepare_build\n```bash\ncd picocrypt && go mod tidy\ngo build -buildvcs=false .\n```\n\n### Build Artifacts Generated\n\n- **binary** (RISC-V): `/workspace/repos/CLI/cli`\n- **binary** (RISC-V): `/workspace/repos/CLI/cli`\n\n"
       }
     },
     "pktstat": {
