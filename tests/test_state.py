@@ -1069,10 +1069,6 @@ class TestUncoveredHelperBranches(unittest.TestCase):
         self.assertEqual(get_next_action_recommendation(state), Action.BUILDER)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestErrorLineMarkers(unittest.TestCase):
     """Module names that hold the letters of "error" are no error."""
 
@@ -1217,3 +1213,7 @@ class TestErrorsThatAreNoAttempt(unittest.TestCase):
         self.assertEqual(state.last_error, "Scout failed: no plan")
         state.add_error(create_error_record("a.c:1: error: x"))
         self.assertEqual(state.attempt_count, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3406,10 +3406,6 @@ class TestPerformanceMode(_MainTestCase):
         )
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestSigtermStopsLikeCtrlC(unittest.TestCase):
     """SIGTERM from the batch kill runs the interrupt cleanup."""
 
@@ -3427,3 +3423,7 @@ class TestSigtermStopsLikeCtrlC(unittest.TestCase):
         finally:
             main._restore_sigterm(previous)
         self.assertEqual(signal.getsignal(signal.SIGTERM), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

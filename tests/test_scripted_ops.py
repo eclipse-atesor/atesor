@@ -527,8 +527,6 @@ class TestEnsureContainerHealthy:
     """Tests for ScriptedOperations._ensure_container_healthy."""
 
     def test_git_missing_triggers_install(self, stub_execute_command) -> None:
-        from src.state import CommandResult
-
         calls: list = []
 
         def fake(cmd, **kwargs):
@@ -550,8 +548,6 @@ class TestEnsureContainerHealthy:
     def test_healthy_container_makes_only_probes(
         self, stub_execute_command
     ) -> None:
-        from src.state import CommandResult
-
         calls: list = []
 
         def fake(cmd, **kwargs):
@@ -577,8 +573,6 @@ class TestInitSubmodulesIfPresent:
     """Tests for ScriptedOperations._init_submodules_if_present."""
 
     def test_no_gitmodules_is_no_op(self, stub_execute_command) -> None:
-        from src.state import CommandResult
-
         calls: list = []
 
         def fake(cmd, **kwargs):
@@ -600,8 +594,6 @@ class TestInitSubmodulesIfPresent:
     def test_gitmodules_triggers_submodule_init(
         self, stub_execute_command
     ) -> None:
-        from src.state import CommandResult
-
         calls: list = []
 
         def fake(cmd, **kwargs):
@@ -633,8 +625,6 @@ class TestCloneResetsExistingRepo:
     def test_existing_repo_runs_fetch_reset_and_clean(
         self, stub_execute_command, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        from src.state import CommandResult
-
         # Pretend the .git directory exists so we hit the "exists" branch.
         monkeypatch.setattr("os.path.exists", lambda _p: True)
         # Suppress side effects from health check and submodule init.
@@ -689,8 +679,6 @@ class TestCloneResetsExistingRepo:
         self, stub_execute_command, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         """A basename collision must delete and clone the requested URL."""
-        from src.state import CommandResult
-
         monkeypatch.setattr("os.path.exists", lambda _p: True)
         monkeypatch.setattr(
             "src.scripted_ops.ScriptedOperations." "_ensure_container_healthy",
@@ -1970,10 +1958,6 @@ class TestTreeWithoutLsLa(unittest.TestCase):
         self.assertIn("  .github/\n  src/\n", tree)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestGoDetectionRun80(_RepoBackedTestCase):
     """Go module and target choices that failed in batch run 80."""
 
@@ -2102,8 +2086,10 @@ class TestGitPresentsNoFakeCredential(unittest.TestCase):
     """A clone without the token answers no login prompt."""
 
     def test_askpass_fails_instead_of_echoing_the_prompt(self) -> None:
-        from src.scripted_ops import ScriptedOperations
-
         env = ScriptedOperations._GIT_FAIL_FAST_ENV
         self.assertEqual(env["GIT_ASKPASS"], "/bin/false")
         self.assertEqual(env["GIT_TERMINAL_PROMPT"], "0")
+
+
+if __name__ == "__main__":
+    unittest.main()
