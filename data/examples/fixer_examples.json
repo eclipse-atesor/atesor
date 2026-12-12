@@ -306,6 +306,98 @@
       "sandbox": "alpine-riscv64"
     },
     {
+      "id": "fixer-012",
+      "name": "CGO Compilation - Missing GCC (Debian)",
+      "tags": [
+        "go",
+        "cgo",
+        "gcc"
+      ],
+      "build_system": "go",
+      "source": "manual",
+      "sandbox": "debian-riscv64",
+      "error_pattern": "C compiler \"gcc\" not found|\\bgcc: (command )?not found",
+      "error_context": {
+        "error_message": "cgo: C compiler \"gcc\" not found: exec: \"gcc\": executable file not found in $PATH"
+      },
+      "fix": {
+        "analysis": "The package uses cgo and no C compiler is installed.",
+        "strategy": "Install build-essential (gcc, g++, make)",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "apt-get install -y --no-install-recommends build-essential"
+          }
+        ]
+      },
+      "reasoning": "cgo needs a C compiler; build-essential provides gcc on Debian."
+    },
+    {
+      "id": "fixer-013",
+      "name": "SQLite CGO Dependency Missing (Debian)",
+      "tags": [
+        "go",
+        "cgo",
+        "sqlite"
+      ],
+      "build_system": "go",
+      "source": "manual",
+      "sandbox": "debian-riscv64",
+      "error_pattern": "sqlite3\\.h: No such file or directory",
+      "error_context": {
+        "error_message": "fatal error: sqlite3.h: No such file or directory"
+      },
+      "fix": {
+        "analysis": "go-sqlite3 compiles SQLite through cgo and needs its headers.",
+        "strategy": "Install the SQLite development package",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "apt-get install -y --no-install-recommends libsqlite3-dev"
+          }
+        ]
+      },
+      "reasoning": "Debian ships sqlite3.h in libsqlite3-dev."
+    },
+    {
+      "id": "fixer-014",
+      "name": "Missing CMake (Debian)",
+      "tags": [
+        "cmake",
+        "missing-tool"
+      ],
+      "build_system": "cmake",
+      "source": "manual",
+      "sandbox": "debian-riscv64",
+      "error_pattern": "\\bcmake:? (command )?not found",
+      "error_context": {
+        "error_message": "bash: line 1: cmake: command not found"
+      },
+      "fix": {
+        "analysis": "CMake is not installed.",
+        "strategy": "Install cmake",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "apt-get install -y --no-install-recommends cmake"
+          }
+        ]
+      },
+      "reasoning": "Debian's cmake package provides the cmake command."
+    },
+    {
       "name": "Auto: fping - Generate the missing configure script wi",
       "tags": [
         "autotools",
@@ -800,84 +892,304 @@
       }
     },
     {
-      "id": "fixer-012",
-      "name": "CGO Compilation - Missing GCC (Debian)",
+      "name": "Auto: gogo - Tidy go.sum and build with -tags goregexp to use stdlib…",
       "tags": [
         "go",
-        "cgo",
-        "gcc"
+        "auto-fix"
       ],
       "build_system": "go",
-      "source": "manual",
-      "sandbox": "debian-riscv64",
-      "error_pattern": "C compiler \"gcc\" not found|\\bgcc: (command )?not found",
+      "repo_name": "gogo",
+      "error_pattern": "\\S+:\\d+(?::\\d+)?:\\ missing\\ go\\.sum\\ entry\\ for\\ module\\ providing\\ package\\ github\\.com/wasilibs/go\\-re2\\ \\(imported\\ by\\ github\\.com/chainreactors/fingers/fingers\\);\\ to\\ add:",
       "error_context": {
-        "error_message": "cgo: C compiler \"gcc\" not found: exec: \"gcc\": executable file not found in $PATH"
+        "error_message": "/root/go/pkg/mod/github.com/chainreactors/fingers@v1.2.2-0.20260714063144-070758342f45/fingers/regexp_re2.go:6:8: missing go.sum entry for module providing package github.com/wasilibs/go-re2 (imported"
       },
       "fix": {
-        "analysis": "The package uses cgo and no C compiler is installed.",
-        "strategy": "Install build-essential (gcc, g++, make)",
+        "strategy": "Tidy go.sum and build with -tags goregexp to use stdlib regexp instead of go-re2/wazero on riscv64",
         "actions": [
           {
             "type": "command",
-            "command": "apt-get update"
+            "command": "cd v2 && go mod tidy -e"
           },
           {
-            "type": "command",
-            "command": "apt-get install -y --no-install-recommends build-essential"
+            "type": "plan_command",
+            "replaces": "cd v2 && go build -buildvcs=false .",
+            "command": "cd v2 && go build -buildvcs=false -tags goregexp -o gogo ."
           }
         ]
       },
-      "reasoning": "cgo needs a C compiler; build-essential provides gcc on Debian."
+      "reasoning": "Auto-learned fix from gogo.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-029"
     },
     {
-      "id": "fixer-013",
-      "name": "SQLite CGO Dependency Missing (Debian)",
+      "name": "Auto: goop - Avoid slices in errors.go for go1.14 lang and build with…",
       "tags": [
         "go",
-        "cgo",
-        "sqlite"
+        "auto-fix"
       ],
       "build_system": "go",
-      "source": "manual",
-      "sandbox": "debian-riscv64",
-      "error_pattern": "sqlite3\\.h: No such file or directory",
+      "repo_name": "goop",
+      "error_pattern": "internal/utils/errors\\.go:\\d+(?::\\d+)?:\\ implicit\\ function\\ instantiation\\ requires\\ go1\\.\\d+\\ or\\ later\\ \\(\\-lang\\ was\\ set\\ to\\ go1\\.\\d+;\\ check\\ go\\.mod\\)",
       "error_context": {
-        "error_message": "fatal error: sqlite3.h: No such file or directory"
+        "error_message": "internal/utils/errors.go:10:9: implicit function instantiation requires go1.18 or later (-lang was set to go1.14; check go.mod)"
       },
       "fix": {
-        "analysis": "go-sqlite3 compiles SQLite through cgo and needs its headers.",
-        "strategy": "Install the SQLite development package",
+        "strategy": "Avoid slices in errors.go for go1.14 lang and build with -tags safe so phuslu/log uses portable goid fallback on riscv64",
         "actions": [
           {
-            "type": "command",
-            "command": "apt-get update"
+            "type": "patch",
+            "file": "internal/utils/errors.go",
+            "content": "--- a/internal/utils/errors.go\n+++ b/internal/utils/errors.go\n@@ -1,11 +1,14 @@\n package utils\n \n-import \"slices\"\n-\n var ignoredErrors = []string{\n \t\"too many redirects detected when doing the request\",\n }\n \n func IgnoreError(err error) bool {\n-\treturn slices.Contains(ignoredErrors, err.Error())\n+\tfor _, e := range ignoredErrors {\n+\t\tif e == err.Error() {\n+\t\t\treturn true\n+\t\t}\n+\t}\n+\treturn false\n }\n"
           },
           {
-            "type": "command",
-            "command": "apt-get install -y --no-install-recommends libsqlite3-dev"
+            "type": "plan_command",
+            "replaces": "go build -buildvcs=false .",
+            "command": "go build -buildvcs=false -tags safe ."
           }
         ]
       },
-      "reasoning": "Debian ships sqlite3.h in libsqlite3-dev."
+      "reasoning": "Auto-learned fix from goop.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-030"
     },
     {
-      "id": "fixer-014",
-      "name": "Missing CMake (Debian)",
+      "name": "Auto: goop - Locally replace phuslu/log and add portable safe-mode…",
       "tags": [
-        "cmake",
-        "missing-tool"
+        "go",
+        "auto-fix"
       ],
-      "build_system": "cmake",
-      "source": "manual",
-      "sandbox": "debian-riscv64",
-      "error_pattern": "\\bcmake:? (command )?not found",
+      "build_system": "go",
+      "repo_name": "goop",
+      "error_pattern": "\\S+:\\d+(?::\\d+)?:\\ undefined:\\ goid",
       "error_context": {
-        "error_message": "bash: line 1: cmake: command not found"
+        "error_message": "/root/go/pkg/mod/github.com/phuslu/log@v1.0.75/logger.go:1565:41: undefined: goid"
       },
       "fix": {
-        "analysis": "CMake is not installed.",
-        "strategy": "Install cmake",
+        "strategy": "Locally replace phuslu/log and add portable safe-mode goid() for riscv64",
+        "actions": [
+          {
+            "type": "command",
+            "command": "mkdir -p third_party"
+          },
+          {
+            "type": "command",
+            "command": "cp -r /root/go/pkg/mod/github.com/phuslu/log@v1.0.75 third_party/log"
+          },
+          {
+            "type": "command",
+            "command": "chmod -R u+w third_party/log"
+          },
+          {
+            "type": "create_file",
+            "path": "third_party/log/goid_riscv64_safe.go",
+            "content": "//go:build safe\n// +build safe\n\npackage log\n\nimport (\n\t\"bytes\"\n\t\"runtime\"\n\t\"strconv\"\n)\n\nfunc goid() int {\n\tbuf := make([]byte, 128)\n\tbuf = buf[:runtime.Stack(buf, false)]\n\tbuf = bytes.TrimPrefix(buf, []byte(\"goroutine \"))\n\tidx := bytes.IndexByte(buf, ' ')\n\tif idx < 0 {\n\t\treturn 0\n\t}\n\tn, err := strconv.ParseInt(string(buf[:idx]), 10, 64)\n\tif err != nil {\n\t\treturn 0\n\t}\n\treturn int(n)\n}\n"
+          },
+          {
+            "type": "command",
+            "command": "go mod edit -replace=github.com/phuslu/log=./third_party/log"
+          },
+          {
+            "type": "command",
+            "command": "go mod tidy"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from goop.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-031"
+    },
+    {
+      "name": "Auto: goop - Replace slices.Contains in clone.go with a…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "goop",
+      "error_pattern": "pkg/goop/clone\\.go:\\d+(?::\\d+)?:\\ implicit\\ function\\ instantiation\\ requires\\ go1\\.\\d+\\ or\\ later\\ \\(\\-lang\\ was\\ set\\ to\\ go1\\.\\d+;\\ check\\ go\\.mod\\)",
+      "error_context": {
+        "error_message": "pkg/goop/clone.go:174:6: implicit function instantiation requires go1.18 or later (-lang was set to go1.14; check go.mod)"
+      },
+      "fix": {
+        "strategy": "Replace slices.Contains in clone.go with a go1.14-compatible helper and remove the slices import",
+        "actions": [
+          {
+            "type": "create_file",
+            "path": "pkg/goop/contains_string.go",
+            "content": "package goop\n\nfunc containsStringSlice(list []string, s string) bool {\n\tfor _, v := range list {\n\t\tif v == s {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n"
+          },
+          {
+            "type": "command",
+            "command": "sed -i '/\"slices\"/d' pkg/goop/clone.go"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/slices\\.Contains(indexedFiles, \"HEAD\")/containsStringSlice(indexedFiles, \"HEAD\")/' pkg/goop/clone.go"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from goop.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-032"
+    },
+    {
+      "name": "Auto: gomuks - Use upstream build-noweb.sh (creates web/dist/empty for…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "gomuks",
+      "error_pattern": "imports\\ encoding/json/jsontext:\\ build\\ constraints\\ exclude\\ all\\ go\\ files\\ in\\ \\S+",
+      "error_context": {
+        "error_message": "imports encoding/json/jsontext: build constraints exclude all Go files in /usr/local/go/src/encoding/json/jsontext"
+      },
+      "fix": {
+        "strategy": "Use upstream build-noweb.sh (creates web/dist/empty for embed and builds via maubuild with sqlite_fts5) with GOEXPERIMENT=jsonv2 for mautrix json/v2 imports",
+        "actions": [
+          {
+            "type": "plan_command",
+            "replaces": "go build -buildvcs=false ./cmd/gomuks",
+            "command": "GOEXPERIMENT=jsonv2 sh ./build-noweb.sh"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from gomuks.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-033"
+    },
+    {
+      "name": "Auto: gomuks - Add riscv64 CGO_CXXFLAGS include paths for bundled…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "gomuks",
+      "error_pattern": "libde265\\-all\\.inl:\\d+(?::\\d+)?:\\ fatal\\ error:\\ alloc_pool\\.cc:\\ no\\ such\\ file\\ or\\ directory",
+      "error_context": {
+        "error_message": "libde265-all.inl:10:10: fatal error: alloc_pool.cc: No such file or directory"
+      },
+      "fix": {
+        "strategy": "Add riscv64 CGO_CXXFLAGS include paths for bundled libde265 missing from amd64/arm64-only #cgo flags",
+        "actions": [
+          {
+            "type": "plan_command",
+            "replaces": "GOEXPERIMENT=jsonv2 sh ./build-noweb.sh",
+            "command": "GOEXPERIMENT=jsonv2 CGO_CXXFLAGS=\"-I/root/go/pkg/mod/go.mau.fi/goheif@v0.1.0/libde265/libde265 -I/root/go/pkg/mod/go.mau.fi/goheif@v0.1.0/libde265 -std=c++11\" sh ./build-noweb.sh"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from gomuks.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-034"
+    },
+    {
+      "name": "Auto: ncdu - Fix Zig tarball name order to zig-riscv64-linux-0.15.1.tar…",
+      "tags": [
+        "other",
+        "auto-fix"
+      ],
+      "build_system": "other",
+      "repo_name": "ncdu",
+      "error_pattern": "curl:\\ \\(\\d+\\)\\ the\\ requested\\ url\\ returned\\ error:\\ \\d+",
+      "error_context": {
+        "error_message": "curl: (22) The requested URL returned error: 404"
+      },
+      "fix": {
+        "strategy": "Fix Zig tarball name order to zig-riscv64-linux-0.15.1.tar.xz (arch-os, not os-arch)",
+        "actions": [
+          {
+            "type": "plan_command",
+            "replaces": "curl -fsSL https://ziglang.org/download/0.15.1/zig-linux-riscv64-0.15.1.tar.xz -o /tmp/zig.tar.xz && mkdir -p /opt/zig && tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1 && ln -sf /opt/zig/zig /usr/local/bin/zig && zig version",
+            "command": "curl -fsSL https://ziglang.org/download/0.15.1/zig-riscv64-linux-0.15.1.tar.xz -o /tmp/zig.tar.xz && mkdir -p /opt/zig && tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1 && ln -sf /opt/zig/zig /usr/local/bin/zig && zig version"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from ncdu.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-035"
+    },
+    {
+      "name": "Auto: zombie - Add riscv64 CacheLinePadSize via local replace of…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "zombie",
+      "error_pattern": "\\S+:\\d+(?::\\d+)?:\\ undefined:\\ cachelinepadsize",
+      "error_context": {
+        "error_message": "/root/go/pkg/mod/github.com/icodeface/tls@v0.0.0-20190904083142-17aec93c60e5/internal/cpu/cpu.go:20:29: undefined: CacheLinePadSize"
+      },
+      "fix": {
+        "strategy": "Add riscv64 CacheLinePadSize via local replace of icodeface/tls and patch module cache",
+        "actions": [
+          {
+            "type": "command",
+            "command": "cp -r /root/go/pkg/mod/github.com/icodeface/tls@v0.0.0-20190904083142-17aec93c60e5 third_party_tls"
+          },
+          {
+            "type": "command",
+            "command": "chmod -R u+w third_party_tls"
+          },
+          {
+            "type": "create_file",
+            "path": "third_party_tls/internal/cpu/cpu_riscv64.go",
+            "content": "// Copyright 2019 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\npackage cpu\n\nconst CacheLinePadSize = 64\n"
+          },
+          {
+            "type": "command",
+            "command": "cd third_party_tls && go mod edit -module=github.com/icodeface/tls -go=1.22"
+          },
+          {
+            "type": "command",
+            "command": "go mod edit -replace=github.com/icodeface/tls=./third_party_tls"
+          },
+          {
+            "type": "command",
+            "command": "chmod -R u+w /root/go/pkg/mod/github.com/icodeface/tls@v0.0.0-20190904083142-17aec93c60e5/internal/cpu"
+          },
+          {
+            "type": "command",
+            "command": "cp third_party_tls/internal/cpu/cpu_riscv64.go /root/go/pkg/mod/github.com/icodeface/tls@v0.0.0-20190904083142-17aec93c60e5/internal/cpu/cpu_riscv64.go"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from zombie.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-036"
+    },
+    {
+      "name": "Auto: findutils - Install missing bootstrap prerequisites…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "findutils",
+      "error_pattern": "bootstrap:\\ error:\\ 'bison'\\ not\\ found",
+      "error_context": {
+        "error_message": "bootstrap: Error: 'bison' not found"
+      },
+      "fix": {
+        "strategy": "Install missing bootstrap prerequisites (gettext/autopoint, bison, texinfo for makeinfo/texi2pdf) and ensure configure is generated via bootstrap",
         "actions": [
           {
             "type": "command",
@@ -885,11 +1197,680 @@
           },
           {
             "type": "command",
-            "command": "apt-get install -y --no-install-recommends cmake"
+            "command": "apt-get install -y --no-install-recommends gettext bison texinfo"
+          },
+          {
+            "type": "plan_command",
+            "replaces": "./configure",
+            "command": "sh bootstrap && ./configure"
           }
         ]
       },
-      "reasoning": "Debian's cmake package provides the cmake command."
+      "reasoning": "Auto-learned fix from findutils.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-037"
+    },
+    {
+      "name": "Auto: findutils - Install autopoint package (split from gettext on Debian)…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "findutils",
+      "error_pattern": "bootstrap:\\ error:\\ 'autopoint'\\ not\\ found",
+      "error_context": {
+        "error_message": "bootstrap: Error: 'autopoint' not found"
+      },
+      "fix": {
+        "strategy": "Install autopoint package (split from gettext on Debian) plus other bootstrap prerequisites",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "apt-get install -y --no-install-recommends autopoint gettext bison texinfo"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from findutils.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-038"
+    },
+    {
+      "name": "Auto: findutils - Install missing gperf tool required by gnulib to generate…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "findutils",
+      "error_pattern": "\\S+:\\ line\\ \\d+:\\ gperf:\\ command\\ not\\ found",
+      "error_context": {
+        "error_message": "/bin/bash: line 1: gperf: command not found"
+      },
+      "fix": {
+        "strategy": "Install missing gperf tool required by gnulib to generate thread-creators.h",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "apt-get install -y --no-install-recommends gperf"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from findutils.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-039"
+    },
+    {
+      "name": "Auto: gfx - Manually bump conc to v0.3.0 via go mod edit (bypassing go…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "gfx",
+      "error_pattern": "fatal:\\ could\\ not\\ read\\ username\\ for\\ 'https:\\S+':\\ terminal\\ prompts\\ disabled",
+      "error_context": {
+        "error_message": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      },
+      "fix": {
+        "strategy": "Manually bump conc to v0.3.0 via go mod edit (bypassing go get loading old graph), drop unfetchable sourcegraph/lib and stale indirects, regenerate go.sum via proxy",
+        "actions": [
+          {
+            "type": "command",
+            "command": "go mod edit -require=github.com/sourcegraph/conc@v0.3.0 -droprequire=github.com/sourcegraph/sourcegraph/lib -droprequire=github.com/cockroachdb/errors -droprequire=github.com/cockroachdb/logtags -droprequire=github.com/cockroachdb/redact -droprequire=github.com/getsentry/sentry-go -droprequire=github.com/gogo/protobuf -droprequire=github.com/kr/pretty -droprequire=github.com/kr/text -droprequire=github.com/pkg/errors -droprequire=github.com/rogpeppe/go-internal -droprequire=golang.org/x/sys"
+          },
+          {
+            "type": "command",
+            "command": "rm -f go.sum"
+          },
+          {
+            "type": "command",
+            "command": "GOPROXY=https://proxy.golang.org,direct go mod tidy"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from gfx.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-040"
+    },
+    {
+      "name": "Auto: tar - Set FORCE_UNSAFE_CONFIGURE=1 for ./configure to bypass…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "tar",
+      "error_pattern": "configure:\\ error:\\ in\\ '\\S+':",
+      "error_context": {
+        "error_message": "configure: error: in '/workspace/repos/tar':"
+      },
+      "fix": {
+        "strategy": "Set FORCE_UNSAFE_CONFIGURE=1 for ./configure to bypass root check",
+        "actions": [
+          {
+            "type": "plan_command",
+            "replaces": "cd /workspace/repos/tar && ./configure",
+            "command": "cd /workspace/repos/tar && FORCE_UNSAFE_CONFIGURE=1 ./configure"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from tar.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-041"
+    },
+    {
+      "name": "Auto: undock - Build with Dockerfile BUILDTAGS and CGO_ENABLED=0 to…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "undock",
+      "error_pattern": "vendor/go\\.podman\\.io/storage/drivers/btrfs/version\\.go:\\d+(?::\\d+)?:\\ fatal\\ error:\\ btrfs/version\\.h:\\ no\\ such\\ file\\ or\\ directory",
+      "error_context": {
+        "error_message": "vendor/go.podman.io/storage/drivers/btrfs/version.go:6:10: fatal error: btrfs/version.h: No such file or directory"
+      },
+      "fix": {
+        "strategy": "Build with Dockerfile BUILDTAGS and CGO_ENABLED=0 to exclude gpgme and btrfs cgo drivers",
+        "actions": [
+          {
+            "type": "plan_command",
+            "replaces": "mkdir -p ./bin && go build -mod=vendor -buildvcs=false -o ./bin/undock ./cmd",
+            "command": "mkdir -p ./bin && CGO_ENABLED=0 go build -mod=vendor -buildvcs=false -tags 'containers_image_openpgp exclude_graphdriver_btrfs exclude_graphdriver_devicemapper' -o ./bin/undock ./cmd"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from undock.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-042"
+    },
+    {
+      "name": "Auto: wget - Install missing bootstrap prerequisites autopoint, flex…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "wget",
+      "error_pattern": "bootstrap:\\ error:\\ 'autopoint'\\ not\\ found",
+      "error_context": {
+        "error_message": "bootstrap: Error: 'autopoint' not found"
+      },
+      "fix": {
+        "strategy": "Install missing bootstrap prerequisites autopoint, flex and gperf",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends flex gperf autopoint gettext"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from wget.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-043"
+    },
+    {
+      "name": "Auto: wget - Install wget (and curl fallback) needed by bootstrap to…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "wget",
+      "error_pattern": "bootstrap:\\ \\d+:\\ eval:\\ wget:\\ not\\ found",
+      "error_context": {
+        "error_message": "bootstrap: 1: eval: wget: not found"
+      },
+      "fix": {
+        "strategy": "Install wget (and curl fallback) needed by bootstrap to fetch aux files, and pre-copy aux files from gnulib/build-aux to build-aux",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wget curl"
+          },
+          {
+            "type": "command",
+            "command": "cp gnulib/build-aux/config.guess gnulib/build-aux/config.sub gnulib/build-aux/install-sh gnulib/build-aux/depcomp gnulib/build-aux/compile gnulib/build-aux/ar-lib build-aux/"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from wget.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-044"
+    },
+    {
+      "name": "Auto: wget - Install autoconf-archive for AX_CODE_COVERAGE and…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "wget",
+      "error_pattern": "\\d+\\-\\d+\\-\\d+\\ \\d+:\\d+(?::\\d+)?\\ error\\ \\d+:\\ not\\ found\\.",
+      "error_context": {
+        "error_message": "2026-12-12 03:40:18 ERROR 404: Not Found."
+      },
+      "fix": {
+        "strategy": "Install autoconf-archive for AX_CODE_COVERAGE and libgpgme-dev for AM_PATH_GPGME missing from aclocal",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apt-get update"
+          },
+          {
+            "type": "command",
+            "command": "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends autoconf-archive libgpgme-dev"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from wget.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-045"
+    },
+    {
+      "name": "Auto: awk - Install bison needed by makefile YACC rule to generate…",
+      "tags": [
+        "make",
+        "auto-fix"
+      ],
+      "build_system": "make",
+      "repo_name": "awk",
+      "error_pattern": "make:\\ bison:\\ no\\ such\\ file\\ or\\ directory",
+      "error_context": {
+        "error_message": "make: bison: No such file or directory"
+      },
+      "fix": {
+        "strategy": "Install bison needed by makefile YACC rule to generate awkgram.tab.c",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apk update"
+          },
+          {
+            "type": "command",
+            "command": "apk add bison"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from awk.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-046"
+    },
+    {
+      "name": "Auto: eBPF-hide-PID - Set BPF_PROGS=getdents64 (as Makefile exports) for go…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "eBPF-hide-PID",
+      "error_pattern": "src/bpfmanager\\.go:\\d+(?::\\d+)?:\\ undefined:\\ getdents64objects",
+      "error_context": {
+        "error_message": "src/bpfmanager.go:22:15: undefined: getdents64Objects"
+      },
+      "fix": {
+        "strategy": "Set BPF_PROGS=getdents64 (as Makefile exports) for go generate so bpf2go actually generates bindings",
+        "actions": [
+          {
+            "type": "plan_command",
+            "replaces": "go generate ./src/main.go",
+            "command": "BPF_PROGS=getdents64 go generate ./src/main.go"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from eBPF-hide-PID.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-047"
+    },
+    {
+      "name": "Auto: eBPF-hide-PID - Install Alpine llvm package providing llvm-strip and add a…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "eBPF-hide-PID",
+      "error_pattern": "error:\\ exec:\\ \"llvm\\-strip\":\\ executable\\ file\\ not\\ found\\ in\\ \\$path",
+      "error_context": {
+        "error_message": "Error: exec: \"llvm-strip\": executable file not found in $PATH"
+      },
+      "fix": {
+        "strategy": "Install Alpine llvm package providing llvm-strip and add a PATH shim delegating to the versioned llvm-strip if only versioned binaries are installed",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apk update"
+          },
+          {
+            "type": "command",
+            "command": "apk add llvm"
+          },
+          {
+            "type": "create_file",
+            "path": "llvm-strip",
+            "content": "#!/bin/sh\nfor f in /usr/bin/llvm-strip /usr/bin/llvm-strip-* /usr/lib/llvm*/bin/llvm-strip\ndo\nif [ -x \"$f\" ]\nthen\nexec \"$f\" \"$@\"\nfi\ndone\nexec /usr/bin/strip \"$@\"\n"
+          },
+          {
+            "type": "command",
+            "command": "cp llvm-strip /usr/local/bin/llvm-strip"
+          },
+          {
+            "type": "command",
+            "command": "chmod +x /usr/local/bin/llvm-strip"
+          },
+          {
+            "type": "plan_command",
+            "replaces": "BPF_PROGS=getdents64 go generate ./src/main.go",
+            "command": "PATH=/usr/local/bin:$PATH BPF_PROGS=getdents64 go generate ./src/main.go"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from eBPF-hide-PID.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-048"
+    },
+    {
+      "name": "Auto: openvpn - Install libcap-ng-dev required unconditionally on Linux…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "openvpn",
+      "error_pattern": "configure:\\ error:\\ libcap\\-ng\\ package\\ not\\ found\\.\\ is\\ the\\ development\\ package\\ and\\ pkg\\-config\\ \\(\\S+\\)\\ installed\\?",
+      "error_context": {
+        "error_message": "configure: error: libcap-ng package not found. Is the development package and pkg-config (/usr/bin/pkg-config) installed?"
+      },
+      "fix": {
+        "strategy": "Install libcap-ng-dev required unconditionally on Linux and remove unrecognized --disable-cap-ng/--disable-man flags from configure",
+        "actions": [
+          {
+            "type": "command",
+            "command": "apk update"
+          },
+          {
+            "type": "command",
+            "command": "apk add libcap-ng-dev"
+          },
+          {
+            "type": "plan_command",
+            "replaces": "./configure --disable-unit-tests --disable-pkcs11 --disable-dco --disable-cap-ng --disable-plugin-auth-pam --disable-selinux --disable-man --enable-lz4 --enable-lzo CFLAGS=\"-O2 -mcmodel=medany\"",
+            "command": "./configure --disable-unit-tests --disable-pkcs11 --disable-dco --disable-plugin-auth-pam --disable-selinux --enable-lz4 --enable-lzo CFLAGS=\"-O2 -mcmodel=medany\""
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from openvpn.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-049"
+    },
+    {
+      "name": "Auto: make - Patch K&R getenv declaration in gnulib fnmatch.c copies to…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "make",
+      "error_pattern": "fnmatch\\.c:\\d+(?::\\d+)?:\\ error:\\ conflicting\\ types\\ for\\ 'getenv';\\ have\\ 'char\\ \\*\\(void\\)'",
+      "error_context": {
+        "error_message": "fnmatch.c:123:14: error: conflicting types for 'getenv'; have 'char *(void)'"
+      },
+      "fix": {
+        "strategy": "Patch K&R getenv declaration in gnulib fnmatch.c copies to modern const char* prototype",
+        "actions": [
+          {
+            "type": "command",
+            "command": "sed -i 's/getenv ();/getenv (const char *);/' lib/fnmatch.c"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/getenv ();/getenv (const char *);/' gl/lib/fnmatch.c"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/getenv ();/getenv (const char *);/' gnulib/lib/fnmatch.c"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from make.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-050"
+    },
+    {
+      "name": "Auto: make - Patch K&R empty-paren declarations in getopt.c/h and…",
+      "tags": [
+        "autotools",
+        "auto-fix"
+      ],
+      "build_system": "autotools",
+      "repo_name": "make",
+      "error_pattern": "src/getopt\\.c:\\d+(?::\\d+)?:\\ error:\\ too\\ many\\ arguments\\ to\\ function\\ 'getenv';\\ expected\\ \\d+,\\ have\\ \\d+",
+      "error_context": {
+        "error_message": "src/getopt.c:390:21: error: too many arguments to function 'getenv'; expected 0, have 1"
+      },
+      "fix": {
+        "strategy": "Patch K&R empty-paren declarations in getopt.c/h and same-pattern ctime/wait3/alloca to modern prototypes",
+        "actions": [
+          {
+            "type": "command",
+            "command": "sed -i 's/getenv ();/getenv (const char *);/' src/getopt.c"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/getopt ();/getopt (int argc, char *const *argv, const char *shortopts);/' src/getopt.h"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/getopt_long ();/getopt_long (int argc, char *const *argv, const char *shortopts, const struct option *longopts, int *longind);/' src/getopt.h"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/getopt_long_only ();/getopt_long_only (int argc, char *const *argv, const char *shortopts, const struct option *longopts, int *longind);/' src/getopt.h"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/_getopt_internal ();/_getopt_internal (int argc, char *const *argv, const char *shortopts, const struct option *longopts, int *longind, int long_only);/' src/getopt.h"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/ctime ();/ctime (const time_t *);/' src/arscan.c"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/wait3 ();/wait3 (int *, int, struct rusage *);/' src/job.c"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/alloca ();/alloca (size_t);/' lib/glob.c"
+          },
+          {
+            "type": "command",
+            "command": "sed -i 's/alloca ();/alloca (size_t);/' gl/lib/glob.c"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from make.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-051"
+    },
+    {
+      "name": "Auto: uncover - Vendor ericlagergren/decimal locally, add riscv64 MaxScale…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "uncover",
+      "error_pattern": "\\S+:\\d+(?::\\d+)?:\\ undefined:\\ c\\.maxscale",
+      "error_context": {
+        "error_message": "/root/go/pkg/mod/github.com/ericlagergren/decimal@v0.0.0-20221120152707-495c53812d05/context.go:12:25: undefined: c.MaxScale"
+      },
+      "fix": {
+        "strategy": "Vendor ericlagergren/decimal locally, add riscv64 MaxScale definition, and replace the module with the patched copy",
+        "actions": [
+          {
+            "type": "command",
+            "command": "mkdir -p third_party"
+          },
+          {
+            "type": "command",
+            "command": "cp -r /root/go/pkg/mod/github.com/ericlagergren/decimal@v0.0.0-20221120152707-495c53812d05 third_party/decimal"
+          },
+          {
+            "type": "command",
+            "command": "chmod -R u+w third_party/decimal"
+          },
+          {
+            "type": "create_file",
+            "path": "third_party/decimal/internal/c/riscv64.go",
+            "content": "//go:build riscv64\n\npackage c\n\nconst MaxScale = 999999999999999999\n"
+          },
+          {
+            "type": "command",
+            "command": "go mod edit -replace=github.com/ericlagergren/decimal=./third_party/decimal"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from uncover.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-052"
+    },
+    {
+      "name": "Auto: zombie - Vendor icodeface/tls locally, add riscv64…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "zombie",
+      "error_pattern": "\\S+:\\d+(?::\\d+)?:\\ undefined:\\ cachelinepadsize",
+      "error_context": {
+        "error_message": "/root/go/pkg/mod/github.com/icodeface/tls@v0.0.0-20190904083142-17aec93c60e5/internal/cpu/cpu.go:20:29: undefined: CacheLinePadSize"
+      },
+      "fix": {
+        "strategy": "Vendor icodeface/tls locally, add riscv64 CacheLinePadSize, and replace module with local copy",
+        "actions": [
+          {
+            "type": "command",
+            "command": "mkdir -p third_party"
+          },
+          {
+            "type": "command",
+            "command": "cp -r /root/go/pkg/mod/github.com/icodeface/tls@v0.0.0-20190904083142-17aec93c60e5 third_party/tls"
+          },
+          {
+            "type": "command",
+            "command": "chmod -R u+w third_party/tls"
+          },
+          {
+            "type": "command",
+            "command": "rm -f third_party/tls/go.mod"
+          },
+          {
+            "type": "create_file",
+            "path": "third_party/tls/go.mod",
+            "content": "module github.com/icodeface/tls\n\ngo 1.22\n"
+          },
+          {
+            "type": "create_file",
+            "path": "third_party/tls/internal/cpu/cpu_riscv64.go",
+            "content": "//go:build riscv64\n\npackage cpu\n\nconst CacheLinePadSize = 64\n"
+          },
+          {
+            "type": "command",
+            "command": "go mod edit -replace=github.com/icodeface/tls=./third_party/tls"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from zombie.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-053"
+    },
+    {
+      "name": "Auto: gfx - Drop unfetchable sourcegraph/lib indirect dep and upgrade…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "gfx",
+      "error_pattern": "fatal:\\ could\\ not\\ read\\ username\\ for\\ 'https:\\S+':\\ terminal\\ prompts\\ disabled",
+      "error_context": {
+        "error_message": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+      },
+      "fix": {
+        "strategy": "Drop unfetchable sourcegraph/lib indirect dep and upgrade conc v0.2.0 to v0.3.0 which no longer depends on it, then tidy",
+        "actions": [
+          {
+            "type": "command",
+            "command": "go mod edit -droprequire=github.com/sourcegraph/sourcegraph/lib -require=github.com/sourcegraph/conc@v0.3.0"
+          },
+          {
+            "type": "command",
+            "command": "go mod tidy"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from gfx.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-054"
+    },
+    {
+      "name": "Auto: goop - Bump go.mod to 1.21 for slices and add riscv64 goid…",
+      "tags": [
+        "go",
+        "auto-fix"
+      ],
+      "build_system": "go",
+      "repo_name": "goop",
+      "error_pattern": "\\S+:\\d+(?::\\d+)?:\\ undefined:\\ goid",
+      "error_context": {
+        "error_message": "/root/go/pkg/mod/github.com/phuslu/log@v1.0.75/logger.go:1565:41: undefined: goid"
+      },
+      "fix": {
+        "strategy": "Bump go.mod to 1.21 for slices and add riscv64 goid fallback via local replace of phuslu/log",
+        "actions": [
+          {
+            "type": "command",
+            "command": "go mod edit -go=1.21"
+          },
+          {
+            "type": "command",
+            "command": "cp -r /root/go/pkg/mod/github.com/phuslu/log@v1.0.75 third_party_log"
+          },
+          {
+            "type": "command",
+            "command": "chmod -R u+w third_party_log"
+          },
+          {
+            "type": "create_file",
+            "path": "third_party_log/goid_riscv64.go",
+            "content": "//go:build riscv64 && !race\n// +build riscv64,!race\n\npackage log\n\nimport (\n\t\"bytes\"\n\t\"runtime\"\n\t\"strconv\"\n)\n\nfunc goid() int {\n\tvar buf [64]byte\n\tn := runtime.Stack(buf[:], false)\n\tb := bytes.TrimPrefix(buf[:n], []byte(\"goroutine \"))\n\ti := bytes.IndexByte(b, ' ')\n\tif i < 0 {\n\t\treturn 0\n\t}\n\tid, err := strconv.Atoi(string(b[:i]))\n\tif err != nil {\n\t\treturn 0\n\t}\n\treturn id\n}\n"
+          },
+          {
+            "type": "command",
+            "command": "go mod edit -replace=github.com/phuslu/log=./third_party_log"
+          }
+        ]
+      },
+      "reasoning": "Auto-learned fix from goop.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-12",
+      "id": "fixer-auto-055"
     }
   ]
 }

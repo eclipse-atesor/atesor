@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "packages": {
+    "teldrive": {
+      "debian-riscv64": {
+        "ui/ui.go:<n>: pattern all:dist: no matching files found": [
+          {
+            "strategy": "Install Node.js/npm, build the Vite UI into ui/dist for the Go embed, and build with CGO_ENABLED=0 as in the Dockerfile",
+            "commands": [
+              "apt-get update",
+              "apt-get install -y --no-install-recommends nodejs npm build-essential python3",
+              "CGO_ENABLED=0 go build -buildvcs=false ./cmd/teldrive"
+            ],
+            "error_after": "ui/ui.go:<n>: pattern all:dist: no matching files found",
+            "date": "2026-12-12"
+          },
+          {
+            "strategy": "Remove npm-conflicting overrides from ui/package.json, install UI deps with npm and run vite build to create ui/dist for go:embed",
+            "commands": [
+              "apt-get update",
+              "apt-get install -y --no-install-recommends nodejs npm build-essential python3 git ca-certificates",
+              "python3 -c \"import json; d=json.load(open('ui/package.json')); d.pop('overrides',None); json.dump(d,open('ui/package.json','w'),indent=2)\"",
+              "cd ui && npm install --legacy-peer-deps --no-audit --no-fund"
+            ],
+            "error_after": "ui/ui.go:<n>: pattern all:dist: no matching files found",
+            "date": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "ncdu": {
+      "debian-riscv64": {
+        "curl: (<n>) the requested url returned error: <n>": [
+          {
+            "strategy": "Bump Zig tarball to 0.15.1 which publishes a linux-riscv64 build (0.14.1 does not, causing 404)",
+            "commands": [
+              "curl -fsSL https://ziglang.org/download/0.15.1/zig-linux-riscv64-0.15.1.tar.xz -o /tmp/zig.tar.xz && mkdir -p /opt/zig && tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1 && ln -sf…"
+            ],
+            "error_after": "curl: (22) The requested URL returned error: 404",
+            "date": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "jr": {
+      "alpine-riscv64": {
+        "pkg/producers/kafka/kafkaproducer.go:<n>: no required module provides package github.com/jrnd-io/jr/pkg/types; to add it:": [
+          {
+            "strategy": "Install gogen-avro into /usr/local/bin via GOBIN, run go generate to create pkg/types Go code from .avsc schemas, and fix build plan to output build/jr",
+            "commands": [
+              "go env -w GOBIN=/usr/local/bin",
+              "go install github.com/actgardner/gogen-avro/v10/cmd/...@v10.2.1",
+              "mkdir -p build && CGO_ENABLED=1 go build -buildvcs=false -tags dynamic -o build/jr . || CGO_ENABLED=1 go build -buildvcs=false -o build/jr ."
+            ],
+            "error_after": "pkg/producers/kafka/kafkaProducer.go:47:2: no required module provides package github.com/jrnd-io/jr/pkg/types; to add it:",
+            "date": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "micromamba-releases": {
+      "alpine-riscv64": {
+        "error relocating <path>: arc4random: symbol not found": [
+          {
+            "strategy": "Install real glibc from Alpine edge/testing via --repository to provide ld-linux-riscv64 and libc.so.6 with __isoc23/arc4random symbols",
+            "commands": [
+              "apk update"
+            ],
+            "error_after": "Error relocating /workspace/repos/micromamba-releases/micromamba: arc4random: symbol not found",
+            "date": "2026-12-12"
+          }
+        ]
+      }
+    },
+    "hadolint": {
+      "alpine-riscv64": {
+        "bash: line <n>: cabal: command not found": [
+          {
+            "strategy": "Install GHC and Cabal via apk so cabal commands are available",
+            "commands": [
+              "apk update"
+            ],
+            "error_after": "bash: line 1: cabal: command not found",
+            "date": "2026-12-12"
+          }
+        ]
+      }
+    }
+  }
+}
