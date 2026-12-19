@@ -2663,6 +2663,196 @@
       "id": "scout-auto-149",
       "source": "auto",
       "timestamp": "2026-10-17"
+    },
+    {
+      "name": "Auto: stree (go)",
+      "tags": [
+        "go",
+        "stree"
+      ],
+      "build_system": "go",
+      "repo_name": "stree",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": ".",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ."
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful stree build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "scout-auto-150"
+    },
+    {
+      "name": "Auto: surf (go)",
+      "tags": [
+        "go",
+        "surf"
+      ],
+      "build_system": "go",
+      "repo_name": "surf",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/surf",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ./cmd/surf"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful surf build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "scout-auto-151"
+    },
+    {
+      "name": "Auto: cargo-quickinstall (cargo)",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update",
+              "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential",
+              "rustc --version && cargo --version"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cd /workspace/repos/cargo-quickinstall && cargo build --release --locked -p cargo-quickinstall"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful cargo-quickinstall build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "scout-auto-152"
+    },
+    {
+      "name": "Auto: cargo-quickinstall (cargo)",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update",
+              "apk add build-base"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cargo build --release --locked",
+              "ls -l target/release/cargo-quickinstall"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful cargo-quickinstall build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "scout-auto-153"
+    },
+    {
+      "name": "Auto: cargo-unlock (cargo)",
+      "tags": [
+        "cargo",
+        "cargo-unlock"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-unlock",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false,
+        "build_env": {
+          "CARGO_BUILD_JOBS": "1"
+        }
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update",
+              "apk add build-base",
+              "apk add cargo"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "env CARGO_BUILD_JOBS=1 cargo build -j 1 --release"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful cargo-unlock build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "scout-auto-154"
     }
   ]
 }

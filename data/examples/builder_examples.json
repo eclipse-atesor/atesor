@@ -2115,6 +2115,157 @@
       "id": "builder-auto-152",
       "source": "auto",
       "timestamp": "2026-10-17"
+    },
+    {
+      "name": "Auto: stree build execution",
+      "tags": [
+        "go",
+        "stree"
+      ],
+      "build_system": "go",
+      "repo_name": "stree",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ."
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from stree.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "builder-auto-153"
+    },
+    {
+      "name": "Auto: surf build execution",
+      "tags": [
+        "go",
+        "surf"
+      ],
+      "build_system": "go",
+      "repo_name": "surf",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ./cmd/surf"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from surf.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "builder-auto-154"
+    },
+    {
+      "name": "Auto: cargo-quickinstall build execution",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update",
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential",
+            "rustc --version && cargo --version"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cd /workspace/repos/cargo-quickinstall && cargo build --release --locked -p cargo-quickinstall"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from cargo-quickinstall.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "builder-auto-155"
+    },
+    {
+      "name": "Auto: cargo-quickinstall build execution",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update",
+            "apk add build-base"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cargo build --release --locked",
+            "ls -l target/release/cargo-quickinstall"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from cargo-quickinstall.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "builder-auto-156"
+    },
+    {
+      "name": "Auto: cargo-unlock build execution",
+      "tags": [
+        "cargo",
+        "cargo-unlock"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-unlock",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update",
+            "apk add build-base",
+            "apk add cargo"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "env CARGO_BUILD_JOBS=1 cargo build -j 1 --release"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from cargo-unlock.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-19",
+      "id": "builder-auto-157"
     }
   ]
 }

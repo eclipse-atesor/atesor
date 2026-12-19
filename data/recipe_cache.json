@@ -14230,7 +14230,7 @@
         "build_system": "go",
         "architecture": "riscv64",
         "sandbox": "debian-riscv64",
-        "last_built": "2026-07-07T07:52:22.290875",
+        "last_built": "2026-12-19T01:46:33.999479",
         "build_plan": {
           "phases": [
             {
@@ -14242,7 +14242,6 @@
             {
               "name": "go_prepare_build",
               "commands": [
-                "go mod tidy",
                 "go build -buildvcs=false ."
               ]
             }
@@ -14253,38 +14252,24 @@
         "artifacts": [
           {
             "type": "binary",
-            "path": "/workspace/repos/stree/init/init-s3.sh",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/stree/init/create_dummy_data.sh",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/stree/stree",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/stree/init/init-s3.sh",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/stree/init/create_dummy_data.sh",
-            "role": "primary"
-          },
-          {
-            "type": "binary",
             "path": "/workspace/repos/stree/stree",
             "role": "primary"
           }
         ],
-        "build_duration_seconds": 765.5,
+        "build_duration_seconds": 1041.8,
         "recipe_file": "output/stree_recipe.md",
-        "recipe_markdown": "# RISC-V Porting Recipe: stree\n\nBuild succeeded.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n### go_prepare_build\n```bash\ngo mod tidy\ngo build -buildvcs=false .\n```\n\n### Build Artifacts Generated\n\n- **binary** (None): `/workspace/repos/stree/init/init-s3.sh`\n- **binary** (None): `/workspace/repos/stree/init/create_dummy_data.sh`\n- **binary** (RISC-V): `/workspace/repos/stree/stree`\n- **binary** (None): `/workspace/repos/stree/init/init-s3.sh`\n- **binary** (None): `/workspace/repos/stree/init/create_dummy_data.sh`\n- **binary** (RISC-V): `/workspace/repos/stree/stree`\n\n"
+        "recipe_markdown": "# RISC-V Porting Recipe: stree\n\nThe build commands succeeded. Artifact verification: verified: 1 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n### go_prepare_build\n```bash\ngo build -buildvcs=false .\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/stree/stree`\n\n\n**Artifact verification:** verified: 1 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: the build ran 16 minutes; a batch run tests builds of 10 minutes or less\n",
+        "verification": {
+          "status": "verified",
+          "reason": "1 riscv64 ELF build output(s) verified by header",
+          "source_commit": "228e6f44b989c3634d49aaf9672c4f9ae69a4509"
+        },
+        "layout": {
+          "has_main": true,
+          "main_path": ".",
+          "module_dir": "",
+          "has_cgo": false
+        }
       },
       "alpine-riscv64": {
         "repo_url": "https://github.com/orangekame3/stree",
@@ -15274,7 +15259,7 @@
         "build_system": "go",
         "architecture": "riscv64",
         "sandbox": "debian-riscv64",
-        "last_built": "2026-07-07T08:16:03.955794",
+        "last_built": "2026-12-19T01:52:06.554229",
         "build_plan": {
           "phases": [
             {
@@ -15286,7 +15271,6 @@
             {
               "name": "go_prepare_build",
               "commands": [
-                "go mod tidy",
                 "go build -buildvcs=false ./cmd/surf"
               ]
             }
@@ -15299,16 +15283,22 @@
             "type": "binary",
             "path": "/workspace/repos/surf/surf",
             "role": "primary"
-          },
-          {
-            "type": "binary",
-            "path": "/workspace/repos/surf/surf",
-            "role": "primary"
           }
         ],
-        "build_duration_seconds": 2160.8,
+        "build_duration_seconds": 1375.5,
         "recipe_file": "output/surf_recipe.md",
-        "recipe_markdown": "# RISC-V Porting Recipe: surf\n\nBuild succeeded.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n### go_prepare_build\n```bash\ngo mod tidy\ngo build -buildvcs=false ./cmd/surf\n```\n\n### Build Artifacts Generated\n\n- **binary** (RISC-V): `/workspace/repos/surf/surf`\n- **binary** (RISC-V): `/workspace/repos/surf/surf`\n\n"
+        "recipe_markdown": "# RISC-V Porting Recipe: surf\n\nThe build commands succeeded. Artifact verification: verified: 1 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends git\n```\n\n### go_prepare_build\n```bash\ngo build -buildvcs=false ./cmd/surf\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/surf/surf`\n\n\n**Artifact verification:** verified: 1 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: the build ran 22 minutes; a batch run tests builds of 10 minutes or less\n",
+        "verification": {
+          "status": "verified",
+          "reason": "1 riscv64 ELF build output(s) verified by header",
+          "source_commit": "4bd1326748d0bb8092db6b40c6a8cce509cecff3"
+        },
+        "layout": {
+          "has_main": true,
+          "main_path": "./cmd/surf",
+          "module_dir": "",
+          "has_cgo": false
+        }
       }
     },
     "netproc": {
@@ -24315,7 +24305,7 @@
         "build_system": "cargo",
         "architecture": "riscv64",
         "sandbox": "debian-riscv64",
-        "last_built": "2026-10-13T23:45:26.726009",
+        "last_built": "2026-12-19T02:49:01.875993",
         "build_plan": {
           "phases": [
             {
@@ -24345,17 +24335,110 @@
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/ripgrep/target/release/deps/rg-c918040aa8f7f094",
-            "role": "secondary"
+            "path": "/workspace/repos/ripgrep/target/release/build/anyhow-1f2c4cd534161358/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/anyhow-1f2c4cd534161358/build_script_build-1f2c4cd534161358",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/crossbeam-deque-7f4f30c16e34f351/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/crossbeam-deque-7f4f30c16e34f351/build_script_build-7f4f30c16e34f351",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/crossbeam-epoch-37febc05446e96e8/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/crossbeam-epoch-37febc05446e96e8/build_script_build-37febc05446e96e8",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/crossbeam-utils-6fe58cadc6fe301f/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/crossbeam-utils-6fe58cadc6fe301f/build_script_build-6fe58cadc6fe301f",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/encoding_rs-12b6712709e813f4/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/encoding_rs-12b6712709e813f4/build_script_build-12b6712709e813f4",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/libc-f7261f16f442db77/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/libc-f7261f16f442db77/build_script_build-f7261f16f442db77",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/ripgrep-a536b44a985286c9/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/ripgrep-a536b44a985286c9/build_script_build-a536b44a985286c9",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/rustversion-27b44058c6fd09bb/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/rustversion-27b44058c6fd09bb/build_script_build-27b44058c6fd09bb",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/serde-6a7662eccdff0f4d/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/serde-6a7662eccdff0f4d/build_script_build-6a7662eccdff0f4d",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/ripgrep/target/release/build/serde_core-d500c941b52ee43d/build-script-build",
+            "role": "primary"
           }
         ],
-        "build_duration_seconds": 2152.4,
+        "build_duration_seconds": 2350.8,
         "recipe_file": "output/ripgrep_recipe.md",
-        "recipe_markdown": "## Executive Summary\n\n**Status: partial.** The release build of `rg` completed and produced a riscv64 ELF binary, but the package test suite did not finish within the time budget (`cargo test --release` was killed with exit 137), so test coverage on riscv64 is unverified.\n\nPortability verdict: ripgrep and its dependency tree built on riscv64 with no source changes; the port required no architecture-specific code.\n\n## Prerequisites\n\nTarget distro: Debian/Ubuntu on riscv64.\n\n```bash\nsudo apt-get update\nsudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential git\n```\n\nA Rust toolchain with cargo must also be present (verify with `rustc --version && cargo --version`). The build used the system-provided toolchain; no extra packages were needed.\n\n## Build Instructions\n\nClone the repository:\n\n```bash\ngit clone https://github.com/BurntSushi/ripgrep /workspace/repos/ripgrep\ncd /workspace/repos/ripgrep\n```\n\nCheck the toolchain:\n\n```bash\nrustc --version && cargo --version\n```\n\nBuild the release binary using the locked dependency set:\n\n```bash\ncd /workspace/repos/ripgrep && cargo build --release --locked\n```\n\nThe resulting binary is at `target/release/rg`.\n\n## Architecture Notes\n\nNo architecture-specific changes were required. The build scripts of the dependencies (`libc`, `serde`, `serde_json`, `serde_core`, `anyhow`, `crossbeam-*`, `zmij`) all executed correctly on riscv64, and no preprocessor macros, SIMD code paths, or libc workarounds were needed in the project itself.\n\n## Verification\n\nConfirm the main binary is a riscv64 ELF:\n\n```bash\nfile target/release/rg\nreadelf -h target/release/rg | grep -E 'Class|Machine'\n```\n\nExpected: `ELF 64-bit LSB ... RISC-V` and `Machine: RISC-V`.\n\nThe same check can be applied to the build-script binaries under `target/release/build/`. During the port, 22 riscv64 ELF outputs were verified by header.\n\n## Known Issues & Recommendations\n\n- **Test suite not verified.** `cargo test --release` exceeded the time budget and was terminated (exit 137). Re-run with a longer timeout or restrict to a subset, for example:\n  ```bash\n  cd /workspace/repos/ripgrep && cargo test --release --no-run\n  ```\n  This compiles the test binaries without executing them. Running them individually on hardware or QEMU is recommended before claiming full functional parity.\n- **Runtime validation outstanding.** Only the artifact format was checked. Smoke-test the binary on a real riscv64 system, e.g. `./target/release/rg --version` and a simple search over a sample tree.\n- **Upstream contribution.** No changes were made, so nothing needs upstreaming. Consider adding a riscv64 entry to any CI matrix the project maintains once the test suite is confirmed to pass.",
+        "recipe_markdown": "# RISC-V Porting Recipe: ripgrep\n\nThe build commands succeeded. Artifact verification: verified: 28 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update\nDEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential\nDEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git\nrustc --version && cargo --version\n```\n\n### build\n```bash\ncd /workspace/repos/ripgrep && cargo build --release --locked\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/rg`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/anyhow-1f2c4cd534161358/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/anyhow-1f2c4cd534161358/build_script_build-1f2c4cd534161358`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/crossbeam-deque-7f4f30c16e34f351/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/crossbeam-deque-7f4f30c16e34f351/build_script_build-7f4f30c16e34f351`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/crossbeam-epoch-37febc05446e96e8/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/crossbeam-epoch-37febc05446e96e8/build_script_build-37febc05446e96e8`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/crossbeam-utils-6fe58cadc6fe301f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/crossbeam-utils-6fe58cadc6fe301f/build_script_build-6fe58cadc6fe301f`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/encoding_rs-12b6712709e813f4/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/encoding_rs-12b6712709e813f4/build_script_build-12b6712709e813f4`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/libc-f7261f16f442db77/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/libc-f7261f16f442db77/build_script_build-f7261f16f442db77`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/ripgrep-a536b44a985286c9/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/ripgrep-a536b44a985286c9/build_script_build-a536b44a985286c9`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/rustversion-27b44058c6fd09bb/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/rustversion-27b44058c6fd09bb/build_script_build-27b44058c6fd09bb`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/serde-6a7662eccdff0f4d/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/serde-6a7662eccdff0f4d/build_script_build-6a7662eccdff0f4d`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/serde_core-d500c941b52ee43d/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/serde_core-d500c941b52ee43d/build_script_build-d500c941b52ee43d`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/serde_json-5f9d8f7ae3fd5aad/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/serde_json-5f9d8f7ae3fd5aad/build_script_build-5f9d8f7ae3fd5aad`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/zmij-ce64c5d08ae32bdc/build-script-build`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/build/zmij-ce64c5d08ae32bdc/build_script_build-ce64c5d08ae32bdc`\n- **library_shared** (riscv64): `/workspace/repos/ripgrep/target/release/deps/libmultiversion_no_op-7bbea0c0d671ff9e.so`\n- **library_shared** (riscv64): `/workspace/repos/ripgrep/target/release/deps/librustversion-174bde9ee01f365d.so`\n- **binary** (riscv64): `/workspace/repos/ripgrep/target/release/deps/rg-ef1809e8e9b4798e`\n\n\n**Artifact verification:** verified: 28 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: disabled, or no time left in the run budget\n",
         "verification": {
           "status": "verified",
-          "reason": "22 riscv64 ELF build output(s) verified by header",
-          "source_commit": "3fce3b5bb0236da2df6d99672afb8a719642eca7"
+          "reason": "28 riscv64 ELF build output(s) verified by header",
+          "source_commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f"
+        },
+        "layout": {
+          "has_main": false
         }
       }
     },
@@ -26968,7 +27051,7 @@
         "build_system": "cargo",
         "architecture": "riscv64",
         "sandbox": "debian-riscv64",
-        "last_built": "2026-10-17T06:49:18.106273",
+        "last_built": "2026-12-19T05:22:01.363603",
         "build_plan": {
           "phases": [
             {
@@ -27089,13 +27172,16 @@
             "role": "primary"
           }
         ],
-        "build_duration_seconds": 1819.1,
+        "build_duration_seconds": 1932.0,
         "recipe_file": "output/tzupdate_recipe.md",
-        "recipe_markdown": "# RISC-V Porting Recipe: tzupdate\n\nThe build commands succeeded. Artifact verification: verified: 25 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends rust\n```\n\n### build\n```bash\ncargo build --release\n```\n\n### Build Artifacts Generated\n\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/tzupdate`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/anyhow-b7ae9afb1b505628/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/anyhow-b7ae9afb1b505628/build_script_build-b7ae9afb1b505628`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/getrandom-969bd12144a9e918/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/getrandom-969bd12144a9e918/build_script_build-969bd12144a9e918`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/httparse-116e735d61631eab/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/httparse-116e735d61631eab/build_script_build-116e735d61631eab`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/libc-2ff5be6e256bfa04/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/libc-2ff5be6e256bfa04/build_script_build-2ff5be6e256bfa04`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/proc-macro2-9c28169249267517/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/proc-macro2-9c28169249267517/build_script_build-9c28169249267517`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-42a0e30e9cce249f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-42a0e30e9cce249f/build_script_build-42a0e30e9cce249f`\n- **library_static** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-c5091e6442452ef4/out/libring_core_0_17_14_.a`\n- **library_static** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-c5091e6442452ef4/out/libring_core_0_17_14__test.a`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustix-cef382389fa37a72/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustix-cef382389fa37a72/build_script_build-cef382389fa37a72`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustls-19633674e580b377/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustls-19633674e580b377/build_script_build-19633674e580b377`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde-cec72204766b975b/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde-cec72204766b975b/build_script_build-cec72204766b975b`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde_json-6e2f1acaa82ce907/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde_json-6e2f1acaa82ce907/build_script_build-6e2f1acaa82ce907`\n- **library_shared** (riscv64): `/workspace/repos/tzupdate/target/release/deps/libclap_derive-e5dcf29b00f6ddb0.so`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/deps/tzupdate-d2c57e8c47507eec`\n\n\n**Artifact verification:** verified: 25 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** passed (`cargo test --release`, exit 0)\n",
+        "recipe_markdown": "# RISC-V Porting Recipe: tzupdate\n\nThe build commands succeeded. Artifact verification: verified: 25 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends rust\n```\n\n### build\n```bash\ncargo build --release\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/tzupdate`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/anyhow-b7ae9afb1b505628/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/anyhow-b7ae9afb1b505628/build_script_build-b7ae9afb1b505628`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/getrandom-969bd12144a9e918/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/getrandom-969bd12144a9e918/build_script_build-969bd12144a9e918`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/httparse-116e735d61631eab/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/httparse-116e735d61631eab/build_script_build-116e735d61631eab`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/libc-2ff5be6e256bfa04/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/libc-2ff5be6e256bfa04/build_script_build-2ff5be6e256bfa04`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/proc-macro2-9c28169249267517/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/proc-macro2-9c28169249267517/build_script_build-9c28169249267517`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-42a0e30e9cce249f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-42a0e30e9cce249f/build_script_build-42a0e30e9cce249f`\n- **library_static** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-c5091e6442452ef4/out/libring_core_0_17_14_.a`\n- **library_static** (riscv64): `/workspace/repos/tzupdate/target/release/build/ring-c5091e6442452ef4/out/libring_core_0_17_14__test.a`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustix-cef382389fa37a72/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustix-cef382389fa37a72/build_script_build-cef382389fa37a72`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustls-19633674e580b377/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/rustls-19633674e580b377/build_script_build-19633674e580b377`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde-cec72204766b975b/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde-cec72204766b975b/build_script_build-cec72204766b975b`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde_json-6e2f1acaa82ce907/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/build/serde_json-6e2f1acaa82ce907/build_script_build-6e2f1acaa82ce907`\n- **library_shared** (riscv64): `/workspace/repos/tzupdate/target/release/deps/libclap_derive-e5dcf29b00f6ddb0.so`\n- **binary** (riscv64): `/workspace/repos/tzupdate/target/release/deps/tzupdate-d2c57e8c47507eec`\n\n\n**Artifact verification:** verified: 25 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** passed (`cargo test --release`, exit 0)\n",
         "verification": {
           "status": "verified",
           "reason": "25 riscv64 ELF build output(s) verified by header",
           "source_commit": "91d65d861c4e10d2353357edfd33158197e8dc09"
+        },
+        "layout": {
+          "has_main": false
         }
       },
       "alpine-riscv64": {
@@ -40772,7 +40858,7 @@
         "build_system": "cargo",
         "architecture": "riscv64",
         "sandbox": "debian-riscv64",
-        "last_built": "2026-10-14T08:08:25.131880",
+        "last_built": "2026-12-19T01:37:27.531595",
         "build_plan": {
           "phases": [
             {
@@ -40801,17 +40887,70 @@
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-quickinstall/target/release/deps/cargo_quickinstall-b286bd29d2de4887",
-            "role": "secondary"
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/cargo-quickinstall-b91caf39873e5c53/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/cargo-quickinstall-b91caf39873e5c53/build_script_build-b91caf39873e5c53",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/getrandom-9bf35a8636fb88a7/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/getrandom-9bf35a8636fb88a7/build_script_build-9bf35a8636fb88a7",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/libc-2b59d047ef0874f4/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/libc-2b59d047ef0874f4/build_script_build-2b59d047ef0874f4",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/rustix-6fba74af9bf3e72d/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/rustix-6fba74af9bf3e72d/build_script_build-6fba74af9bf3e72d",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/serde_core-660957a5f7c21be4/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/serde_core-660957a5f7c21be4/build_script_build-660957a5f7c21be4",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/deps/cargo_quickinstall-ccf31006382add66",
+            "role": "primary"
           }
         ],
-        "build_duration_seconds": 1556.2,
+        "build_duration_seconds": 464.4,
         "recipe_file": "output/cargo-quickinstall_recipe.md",
-        "recipe_markdown": "## Executive Summary\n\n**Status: success for the build; package tests failed (non-gating).** `cargo-quickinstall` compiled in release mode on riscv64 with `--locked`, and the main binary plus all build-script binaries were verified as riscv64 ELF files. The `cargo test --release` run exited with code 101. The failure log was not captured in this run, so its cause is unknown. Portability verdict: the project builds on riscv64 without source changes, but test-suite behavior on riscv64 still needs to be checked.\n\n## Prerequisites\n\nInstall the C toolchain on a Debian/Ubuntu riscv64 host. A working Rust toolchain (`rustc` and `cargo`) must already be present, since the setup step only checked versions and did not install Rust.\n\n```bash\nsudo apt-get update\nsudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential\nrustc --version && cargo --version\n```\n\n## Build Instructions\n\nClone the repository and build the `cargo-quickinstall` package in release mode:\n\n```bash\ngit clone https://github.com/cargo-bins/cargo-quickinstall\ncd cargo-quickinstall\n```\n\n```bash\ncargo build --release --locked -p cargo-quickinstall\n```\n\nThe resulting binary is at `target/release/cargo-quickinstall`.\n\n## Architecture Notes\n\nNo architecture-specific issues were found. No preprocessor macros, SIMD code, or libc workarounds were needed, and no source fixes were applied. The build scripts of several dependencies (`getrandom`, `libc`, `rustix`, `serde_core`) compiled and ran on riscv64 without modification.\n\n## Verification\n\nConfirm the main binary and build-script outputs are riscv64 ELF files:\n\n```bash\nfile target/release/cargo-quickinstall\nreadelf -h target/release/cargo-quickinstall | grep -E 'Class|Machine'\n```\n\nExpected output includes `ELF 64-bit LSB ... RISC-V` and `Machine: RISC-V`.\n\nTo check the build-script binaries as well:\n\n```bash\nfile target/release/build/*/build-script-build\n```\n\nDuring this run, 12 riscv64 ELF outputs were verified by header.\n\n## Known Issues & Recommendations\n\n- **Package tests fail on riscv64** (`cargo test --release`, exit 101). The failure output was not recorded. Re-run with `cargo test --release -p cargo-quickinstall 2>&1 | tee test.log` and check whether failures come from riscv64-specific behavior (endianness assumptions, atomics, or network-dependent tests) or from environment limitations such as missing network access.\n- Because tests are not gating, this port should be treated as build-verified but not test-verified until the test log is reviewed.\n- Upstream suggestion: add a riscv64 entry to CI (or a QEMU-based job) so the test suite runs on this target and regressions are caught early.",
+        "recipe_markdown": "# RISC-V Porting Recipe: cargo-quickinstall\n\nThe build commands succeeded. Artifact verification: verified: 12 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update\nDEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential\nrustc --version && cargo --version\n```\n\n### build\n```bash\ncd /workspace/repos/cargo-quickinstall && cargo build --release --locked -p cargo-quickinstall\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/cargo-quickinstall`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/cargo-quickinstall-b91caf39873e5c53/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/cargo-quickinstall-b91caf39873e5c53/build_script_build-b91caf39873e5c53`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/getrandom-9bf35a8636fb88a7/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/getrandom-9bf35a8636fb88a7/build_script_build-9bf35a8636fb88a7`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/libc-2b59d047ef0874f4/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/libc-2b59d047ef0874f4/build_script_build-2b59d047ef0874f4`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/rustix-6fba74af9bf3e72d/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/rustix-6fba74af9bf3e72d/build_script_build-6fba74af9bf3e72d`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/serde_core-660957a5f7c21be4/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/build/serde_core-660957a5f7c21be4/build_script_build-660957a5f7c21be4`\n- **binary** (riscv64): `/workspace/repos/cargo-quickinstall/target/release/deps/cargo_quickinstall-ccf31006382add66`\n\n\n**Artifact verification:** verified: 12 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** timeout (`cargo test --release`, exit 137)\n",
         "verification": {
           "status": "verified",
           "reason": "12 riscv64 ELF build output(s) verified by header",
-          "source_commit": "260355a94e7c0fd3eec3ebd493c024201af32bf4"
+          "source_commit": "1806e331c449c7257d9063e9cc450554d3df493a"
+        },
+        "layout": {
+          "has_main": false
         }
       },
       "alpine-riscv64": {
@@ -40819,7 +40958,7 @@
         "build_system": "cargo",
         "architecture": "riscv64",
         "sandbox": "alpine-riscv64",
-        "last_built": "2026-10-14T10:46:21.134097",
+        "last_built": "2026-12-19T01:33:04.102928",
         "build_plan": {
           "phases": [
             {
@@ -40848,17 +40987,70 @@
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-quickinstall/target/release/deps/cargo_quickinstall-85ca4c9013994611",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/cargo-quickinstall-e7f57425c2275ac2/build-script-build",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/cargo-quickinstall-e7f57425c2275ac2/build_script_build-e7f57425c2275ac2",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/getrandom-194691fccff8245b/build-script-build",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/getrandom-194691fccff8245b/build_script_build-194691fccff8245b",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/libc-fd29e6dd55fd36a9/build-script-build",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/libc-fd29e6dd55fd36a9/build_script_build-fd29e6dd55fd36a9",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/rustix-6384b2952fce6644/build-script-build",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/rustix-6384b2952fce6644/build_script_build-6384b2952fce6644",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/serde_core-1ebd1a12fe68d3a7/build-script-build",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/build/serde_core-1ebd1a12fe68d3a7/build_script_build-1ebd1a12fe68d3a7",
+            "role": "secondary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-quickinstall/target/release/deps/cargo_quickinstall-e0e38a754903a6cf",
             "role": "secondary"
           }
         ],
-        "build_duration_seconds": 1664.8,
+        "build_duration_seconds": 547.4,
         "recipe_file": "output/cargo-quickinstall_recipe.md",
-        "recipe_markdown": "## Executive Summary\n\n**Status: partial.** The release build of `cargo-quickinstall` completed on riscv64 and produced a riscv64 ELF binary, but `cargo test --release` failed with exit code 101. The test failure was not investigated and does not gate the port.\n\nThe project is portable to riscv64 with no source changes. Its build is generic Rust, and the only system requirement is a C toolchain for build scripts and native dependencies.\n\n## Prerequisites\n\nInstall the C toolchain on an Alpine-based riscv64 system:\n\n```bash\napk update\napk add build-base\n```\n\nA working Rust toolchain with `cargo` is also required. It was present in the build environment, and the install method was not recorded in this report.\n\n## Build Instructions\n\nChange into the repository checkout:\n\n```bash\ncd /workspace/repos/cargo-quickinstall\n```\n\nBuild the release binary with the locked dependency set:\n\n```bash\ncargo build --release --locked\nls -l target/release/cargo-quickinstall\n```\n\n## Architecture Notes\n\nNo architecture-specific issues were found. No preprocessor guards, SIMD code, or libc workarounds were needed. Build scripts for `getrandom`, `libc`, `rustix`, and `serde_core` ran successfully on riscv64.\n\n## Verification\n\nConfirm the main binary is a riscv64 ELF:\n\n```bash\nfile target/release/cargo-quickinstall\nreadelf -h target/release/cargo-quickinstall | grep -E 'Class|Machine'\n```\n\nThe expected `Machine` value is `RISC-V`. Build-script binaries under `target/release/build/` can be checked the same way. During the original build, 12 riscv64 ELF outputs were verified by header.\n\n## Known Issues & Recommendations\n\n- **Package tests fail on riscv64** (`cargo test --release`, exit 101). The failing test names and error output were not captured in this run. Rerun with `cargo test --release 2>&1 | tee test.log` and inspect the failures before relying on the test suite for riscv64 validation.\n- **Upstream contribution:** no porting patches are needed. If the test failures turn out to be riscv64-specific, such as an assumption about pointer width or a platform-dependent path, the fix would be a small upstream PR. Otherwise, the port needs no upstream changes.",
+        "recipe_markdown": "## Executive Summary\nThe cargo-quickinstall project compiled and produced verified riscv64 ELF binaries without any modifications. The port is fully portable for generic Rust code, requiring no architecture-specific fixes.\n\n## Prerequisites\nAlpine Linux was used as the build environment. Install the required build dependencies with:\n```bash\napk update\napk add build-base\n```\nEnsure the Rust toolchain (`cargo`) is available in the environment prior to building.\n\n## Build Instructions\n```bash\ncargo build --release --locked\nls -l target/release/cargo-quickinstall\n```\n\n## Architecture Notes\nNo architecture-specific modifications were required; the code compiles as generic Rust for riscv64 and produces valid ELF outputs without preprocessor adjustments, SIMD handling, or libc differences.\n\n## Verification\nConfirm the produced binary is riscv64 using:\n```bash\nfile target/release/cargo-quickinstall\nreadelf -h target/release/cargo-quickinstall\n```\nAll 12 build output ELF binaries were verified by header to be riscv64. Note that `cargo test --release` exited with timeout (exit 137), but tests do not gate the build.\n\n## Known Issues & Recommendations\nThe `cargo test --release` invocation timed out (exit 137) but does not block delivery. Upstream could consider adding a minimal riscv64-specific smoke test or CI job that runs `cargo build --release --target riscv64imac-unknown-none-elf` to validate cross-compilation workflows, though the current generic build already produces correct artifacts.",
         "verification": {
           "status": "verified",
           "reason": "12 riscv64 ELF build output(s) verified by header",
-          "source_commit": "260355a94e7c0fd3eec3ebd493c024201af32bf4"
+          "source_commit": "1806e331c449c7257d9063e9cc450554d3df493a"
+        },
+        "layout": {
+          "has_main": false
         }
       }
     },
@@ -58501,7 +58693,7 @@
         "build_system": "cargo",
         "architecture": "riscv64",
         "sandbox": "alpine-riscv64",
-        "last_built": "2026-10-14T11:01:06.946725",
+        "last_built": "2026-12-19T01:54:46.297215",
         "build_plan": {
           "phases": [
             {
@@ -58530,17 +58722,113 @@
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/deps/cargo_unlock-3c31e2818741d5f8",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/anyhow-8d6562d03cfa96ac/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/anyhow-8d6562d03cfa96ac/build_script_build-8d6562d03cfa96ac",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/proc-macro2-487a1080ab1227bb/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/proc-macro2-487a1080ab1227bb/build_script_build-487a1080ab1227bb",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/quote-cc90550b8e9f7856/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/quote-cc90550b8e9f7856/build_script_build-cc90550b8e9f7856",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/rustix-7008aa26d67f2982/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/rustix-7008aa26d67f2982/build_script_build-7008aa26d67f2982",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde-25a2f31aa04e4504/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde-25a2f31aa04e4504/build_script_build-25a2f31aa04e4504",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_core-276e68c4a41be0ec/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_core-276e68c4a41be0ec/build_script_build-276e68c4a41be0ec",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_json-25351824c1ea4bc6/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_json-25351824c1ea4bc6/build_script_build-25351824c1ea4bc6",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/zmij-fd08b7b1b6d70bad/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/zmij-fd08b7b1b6d70bad/build_script_build-fd08b7b1b6d70bad",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/cargo-unlock/target/release/deps/cargo_unlock-48e6d08f3dacd45f",
+            "role": "primary"
+          },
+          {
+            "type": "library_shared",
+            "path": "/workspace/repos/cargo-unlock/target/release/deps/libclap_derive-3a1588fbfd1e1cda.so",
+            "role": "primary"
+          },
+          {
+            "type": "library_shared",
+            "path": "/workspace/repos/cargo-unlock/target/release/deps/libserde_derive-67a6df59b6c4ec93.so",
             "role": "primary"
           }
         ],
-        "build_duration_seconds": 1925.8,
+        "build_duration_seconds": 1292.9,
         "recipe_file": "output/cargo-unlock_recipe.md",
-        "recipe_markdown": "## Executive Summary\n\n**Status: success.** cargo-unlock builds natively on riscv64 with stock Alpine packages and no source changes. The build produced a riscv64 release binary plus build-script executables and two proc-macro shared libraries (`libclap_derive`, `libserde_derive`), all verified as riscv64 ELF files. The project is portable to RISC-V as-is.\n\n## Prerequisites\n\nTarget distro is Alpine Linux on riscv64. Packages used:\n\n```bash\napk update\napk add build-base\napk add cargo\n```\n\n## Build Instructions\n\nStep 1: Install the toolchain packages (see Prerequisites above).\n\nStep 2: Clone the repository.\n\n```bash\ngit clone https://github.com/dtolnay/cargo-unlock\ncd cargo-unlock\n```\n\nStep 3: Build the release binary. Parallelism was limited to one job to keep memory use low during the run.\n\n```bash\nenv CARGO_BUILD_JOBS=1 cargo build -j 1 --release\n```\n\nThe resulting binary is at `target/release/cargo-unlock`.\n\n## Architecture Notes\n\nNo architecture-specific changes were needed. The build used generic code paths. Build scripts for `anyhow`, `proc-macro2`, `quote`, `rustix`, `serde`, `serde_core`, `serde_json`, and `zmij` all compiled and ran on riscv64 without modification.\n\n## Verification\n\nConfirm the main binary and a build script are riscv64:\n\n```bash\nfile target/release/cargo-unlock\nreadelf -h target/release/cargo-unlock | grep -E 'Machine|Class'\n```\n\nExpected output includes `ELF 64-bit LSB ... RISC-V` and `Machine: RISC-V`.\n\nCheck the proc-macro libraries the same way:\n\n```bash\nreadelf -h target/release/deps/libserde_derive-*.so | grep Machine\nreadelf -h target/release/deps/libclap_derive-*.so | grep Machine\n```\n\nAutomated header verification confirmed 20 riscv64 ELF outputs.\n\n## Known Issues & Recommendations\n\n- Package tests were not run in this session (skipped due to time budget), so runtime behavior on riscv64 is verified only at the build and binary-header level. Run `cargo test --release` on the target to confirm functional correctness.\n- Builds were serialized with `-j 1`. Parallel builds should work on machines with sufficient RAM, but this was not tested.\n- No upstream changes are needed. Consider adding riscv64 to any CI matrix the project maintains, if one exists, to keep the port from regressing.",
+        "recipe_markdown": "# RISC-V Porting Recipe: cargo-unlock\n\nThe build commands succeeded. Artifact verification: verified: 20 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napk update\napk add build-base\napk add cargo\n```\n\n### build\n```bash\nenv CARGO_BUILD_JOBS=1 cargo build -j 1 --release\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/cargo-unlock`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/anyhow-8d6562d03cfa96ac/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/anyhow-8d6562d03cfa96ac/build_script_build-8d6562d03cfa96ac`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/proc-macro2-487a1080ab1227bb/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/proc-macro2-487a1080ab1227bb/build_script_build-487a1080ab1227bb`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/quote-cc90550b8e9f7856/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/quote-cc90550b8e9f7856/build_script_build-cc90550b8e9f7856`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/rustix-7008aa26d67f2982/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/rustix-7008aa26d67f2982/build_script_build-7008aa26d67f2982`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde-25a2f31aa04e4504/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde-25a2f31aa04e4504/build_script_build-25a2f31aa04e4504`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_core-276e68c4a41be0ec/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_core-276e68c4a41be0ec/build_script_build-276e68c4a41be0ec`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_json-25351824c1ea4bc6/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_json-25351824c1ea4bc6/build_script_build-25351824c1ea4bc6`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/zmij-fd08b7b1b6d70bad/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/zmij-fd08b7b1b6d70bad/build_script_build-fd08b7b1b6d70bad`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/cargo_unlock-48e6d08f3dacd45f`\n- **library_shared** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/libclap_derive-3a1588fbfd1e1cda.so`\n- **library_shared** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/libserde_derive-67a6df59b6c4ec93.so`\n\n\n**Artifact verification:** verified: 20 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: the build ran 21 minutes; a batch run tests builds of 10 minutes or less\n",
         "verification": {
           "status": "verified",
           "reason": "20 riscv64 ELF build output(s) verified by header",
-          "source_commit": "88b9270f0b627e1db729a2f6ca41e7373af64c61"
+          "source_commit": "5de58348f2e762046a7f067dd7e51d69dfb5fa84"
+        },
+        "layout": {
+          "has_main": false,
+          "build_env": {
+            "CARGO_BUILD_JOBS": "1"
+          }
         }
       },
       "debian-riscv64": {
@@ -58548,7 +58836,7 @@
         "build_system": "cargo",
         "architecture": "riscv64",
         "sandbox": "debian-riscv64",
-        "last_built": "2026-10-17T04:46:09.485335",
+        "last_built": "2026-12-19T01:51:37.589910",
         "build_plan": {
           "phases": [
             {
@@ -58575,12 +58863,12 @@
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/anyhow-b5ddafe27e39999f/build-script-build",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/anyhow-e204cfc5e008f0bb/build-script-build",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/anyhow-b5ddafe27e39999f/build_script_build-b5ddafe27e39999f",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/anyhow-e204cfc5e008f0bb/build_script_build-e204cfc5e008f0bb",
             "role": "primary"
           },
           {
@@ -58605,42 +58893,42 @@
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/rustix-633d2150a09006aa/build-script-build",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/rustix-0493e6f08ab578ae/build-script-build",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/rustix-633d2150a09006aa/build_script_build-633d2150a09006aa",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/rustix-0493e6f08ab578ae/build_script_build-0493e6f08ab578ae",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/serde-4d10e5f803afbf1f/build-script-build",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde-21da1a818b39bff3/build-script-build",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/serde-4d10e5f803afbf1f/build_script_build-4d10e5f803afbf1f",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde-21da1a818b39bff3/build_script_build-21da1a818b39bff3",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_core-2ad60e353fe91968/build-script-build",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_core-d4609b01d5a67ea5/build-script-build",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_core-2ad60e353fe91968/build_script_build-2ad60e353fe91968",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_core-d4609b01d5a67ea5/build_script_build-d4609b01d5a67ea5",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_json-3342a8dd21a302e3/build-script-build",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_json-5b0bf15c52d04320/build-script-build",
             "role": "primary"
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_json-3342a8dd21a302e3/build_script_build-3342a8dd21a302e3",
+            "path": "/workspace/repos/cargo-unlock/target/release/build/serde_json-5b0bf15c52d04320/build_script_build-5b0bf15c52d04320",
             "role": "primary"
           },
           {
@@ -58655,27 +58943,30 @@
           },
           {
             "type": "binary",
-            "path": "/workspace/repos/cargo-unlock/target/release/deps/cargo_unlock-83e7774614037e70",
+            "path": "/workspace/repos/cargo-unlock/target/release/deps/cargo_unlock-4b6b6f7f664fad07",
             "role": "primary"
           },
           {
             "type": "library_shared",
-            "path": "/workspace/repos/cargo-unlock/target/release/deps/libclap_derive-9c57bf73237b2feb.so",
+            "path": "/workspace/repos/cargo-unlock/target/release/deps/libclap_derive-bf34cec6354a515d.so",
             "role": "primary"
           },
           {
             "type": "library_shared",
-            "path": "/workspace/repos/cargo-unlock/target/release/deps/libserde_derive-df89687aebd44ff3.so",
+            "path": "/workspace/repos/cargo-unlock/target/release/deps/libserde_derive-d5ce6d5bcaafae5b.so",
             "role": "primary"
           }
         ],
-        "build_duration_seconds": 1020.5,
+        "build_duration_seconds": 840.1,
         "recipe_file": "output/cargo-unlock_recipe.md",
-        "recipe_markdown": "# RISC-V Porting Recipe: cargo-unlock\n\nThe build commands succeeded. Artifact verification: verified: 20 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends rust\n```\n\n### build\n```bash\ncargo build --release\n```\n\n### Build Artifacts Generated\n\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/cargo-unlock`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/anyhow-b5ddafe27e39999f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/anyhow-b5ddafe27e39999f/build_script_build-b5ddafe27e39999f`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/proc-macro2-308c500b65a46081/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/proc-macro2-308c500b65a46081/build_script_build-308c500b65a46081`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/quote-4711d943dbd678a3/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/quote-4711d943dbd678a3/build_script_build-4711d943dbd678a3`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/rustix-633d2150a09006aa/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/rustix-633d2150a09006aa/build_script_build-633d2150a09006aa`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde-4d10e5f803afbf1f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde-4d10e5f803afbf1f/build_script_build-4d10e5f803afbf1f`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_core-2ad60e353fe91968/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_core-2ad60e353fe91968/build_script_build-2ad60e353fe91968`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_json-3342a8dd21a302e3/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_json-3342a8dd21a302e3/build_script_build-3342a8dd21a302e3`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/zmij-e41b834205fe7284/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/zmij-e41b834205fe7284/build_script_build-e41b834205fe7284`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/cargo_unlock-83e7774614037e70`\n- **library_shared** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/libclap_derive-9c57bf73237b2feb.so`\n- **library_shared** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/libserde_derive-df89687aebd44ff3.so`\n\n\n**Artifact verification:** verified: 20 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** passed (`cargo test --release`, exit 0)\n",
+        "recipe_markdown": "# RISC-V Porting Recipe: cargo-unlock\n\nThe build commands succeeded. Artifact verification: verified: 20 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends rust\n```\n\n### build\n```bash\ncargo build --release\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/cargo-unlock`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/anyhow-e204cfc5e008f0bb/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/anyhow-e204cfc5e008f0bb/build_script_build-e204cfc5e008f0bb`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/proc-macro2-308c500b65a46081/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/proc-macro2-308c500b65a46081/build_script_build-308c500b65a46081`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/quote-4711d943dbd678a3/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/quote-4711d943dbd678a3/build_script_build-4711d943dbd678a3`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/rustix-0493e6f08ab578ae/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/rustix-0493e6f08ab578ae/build_script_build-0493e6f08ab578ae`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde-21da1a818b39bff3/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde-21da1a818b39bff3/build_script_build-21da1a818b39bff3`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_core-d4609b01d5a67ea5/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_core-d4609b01d5a67ea5/build_script_build-d4609b01d5a67ea5`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_json-5b0bf15c52d04320/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/serde_json-5b0bf15c52d04320/build_script_build-5b0bf15c52d04320`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/zmij-e41b834205fe7284/build-script-build`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/build/zmij-e41b834205fe7284/build_script_build-e41b834205fe7284`\n- **binary** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/cargo_unlock-4b6b6f7f664fad07`\n- **library_shared** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/libclap_derive-bf34cec6354a515d.so`\n- **library_shared** (riscv64): `/workspace/repos/cargo-unlock/target/release/deps/libserde_derive-d5ce6d5bcaafae5b.so`\n\n\n**Artifact verification:** verified: 20 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: the build ran 13 minutes; a batch run tests builds of 10 minutes or less\n",
         "verification": {
           "status": "verified",
           "reason": "20 riscv64 ELF build output(s) verified by header",
-          "source_commit": "88b9270f0b627e1db729a2f6ca41e7373af64c61"
+          "source_commit": "5de58348f2e762046a7f067dd7e51d69dfb5fa84"
+        },
+        "layout": {
+          "has_main": false
         }
       }
     },
@@ -59403,6 +59694,146 @@
           "status": "verified",
           "reason": "1 riscv64 ELF build output(s) verified by header",
           "source_commit": "79299dce87b0085db0f2f4ef3e9c52cccb49f514"
+        }
+      }
+    },
+    "tokei": {
+      "debian-riscv64": {
+        "repo_url": "https://github.com/XAMPPRocky/tokei",
+        "build_system": "cargo",
+        "architecture": "riscv64",
+        "sandbox": "debian-riscv64",
+        "last_built": "2026-12-19T04:49:43.782342",
+        "build_plan": {
+          "phases": [
+            {
+              "name": "setup",
+              "commands": [
+                "apt-get update && apt-get install -y --no-install-recommends rust"
+              ]
+            },
+            {
+              "name": "build",
+              "commands": [
+                "cargo build --release"
+              ]
+            }
+          ]
+        },
+        "dependencies": [],
+        "patches": [],
+        "artifacts": [
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/tokei",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/chrono-tz-e0f93a3f136cefdf/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/chrono-tz-e0f93a3f136cefdf/build_script_build-e0f93a3f136cefdf",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/crossbeam-utils-6a952c26ae00174e/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/crossbeam-utils-6a952c26ae00174e/build_script_build-6a952c26ae00174e",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/crossbeam-utils-9aa8ca4bdefdd73d/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/crossbeam-utils-9aa8ca4bdefdd73d/build_script_build-9aa8ca4bdefdd73d",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/libc-11123e4e5f2b2d1b/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/libc-11123e4e5f2b2d1b/build_script_build-11123e4e5f2b2d1b",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/libc-41fe2c96e5878e23/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/libc-41fe2c96e5878e23/build_script_build-41fe2c96e5878e23",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/libm-d4a159cc2d32983f/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/libm-d4a159cc2d32983f/build_script_build-d4a159cc2d32983f",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/lock_api-8cb303a870358ef5/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/lock_api-8cb303a870358ef5/build_script_build-8cb303a870358ef5",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/num-traits-222f73d438e1575c/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/num-traits-222f73d438e1575c/build_script_build-222f73d438e1575c",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/parking_lot_core-69f20d807cc88f1c/build-script-build",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/parking_lot_core-69f20d807cc88f1c/build_script_build-69f20d807cc88f1c",
+            "role": "primary"
+          },
+          {
+            "type": "binary",
+            "path": "/workspace/repos/tokei/target/release/build/proc-macro2-db58c11e5b0a2540/build-script-build",
+            "role": "primary"
+          }
+        ],
+        "build_duration_seconds": 2364.9,
+        "recipe_file": "output/tokei_recipe.md",
+        "recipe_markdown": "# RISC-V Porting Recipe: tokei\n\nThe build commands succeeded. Artifact verification: verified: 47 riscv64 ELF build output(s) verified by header.\n\n\n### setup\n```bash\napt-get update && apt-get install -y --no-install-recommends rust\n```\n\n### build\n```bash\ncargo build --release\n```\n\n### Build Artifacts Generated\n\n**Primary:**\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/tokei`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/chrono-tz-e0f93a3f136cefdf/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/chrono-tz-e0f93a3f136cefdf/build_script_build-e0f93a3f136cefdf`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/crossbeam-utils-6a952c26ae00174e/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/crossbeam-utils-6a952c26ae00174e/build_script_build-6a952c26ae00174e`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/crossbeam-utils-9aa8ca4bdefdd73d/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/crossbeam-utils-9aa8ca4bdefdd73d/build_script_build-9aa8ca4bdefdd73d`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/libc-11123e4e5f2b2d1b/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/libc-11123e4e5f2b2d1b/build_script_build-11123e4e5f2b2d1b`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/libc-41fe2c96e5878e23/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/libc-41fe2c96e5878e23/build_script_build-41fe2c96e5878e23`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/libm-d4a159cc2d32983f/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/libm-d4a159cc2d32983f/build_script_build-d4a159cc2d32983f`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/lock_api-8cb303a870358ef5/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/lock_api-8cb303a870358ef5/build_script_build-8cb303a870358ef5`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/num-traits-222f73d438e1575c/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/num-traits-222f73d438e1575c/build_script_build-222f73d438e1575c`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/parking_lot_core-69f20d807cc88f1c/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/parking_lot_core-69f20d807cc88f1c/build_script_build-69f20d807cc88f1c`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/proc-macro2-db58c11e5b0a2540/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/proc-macro2-db58c11e5b0a2540/build_script_build-db58c11e5b0a2540`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/rayon-core-51fefbfbd957b498/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/rayon-core-51fefbfbd957b498/build_script_build-51fefbfbd957b498`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/rustix-ebc611f12570c6c7/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/rustix-ebc611f12570c6c7/build_script_build-ebc611f12570c6c7`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde-d301b82af502dc4d/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde-d301b82af502dc4d/build_script_build-d301b82af502dc4d`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde-eb952393d6308de1/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde-eb952393d6308de1/build_script_build-eb952393d6308de1`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde_core-5a2050e813c00ab0/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde_core-5a2050e813c00ab0/build_script_build-5a2050e813c00ab0`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde_core-68ba71e18bc16ccb/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde_core-68ba71e18bc16ccb/build_script_build-68ba71e18bc16ccb`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde_json-592e478a5f1628a2/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/serde_json-592e478a5f1628a2/build_script_build-592e478a5f1628a2`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/thiserror-a33700840d269291/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/thiserror-a33700840d269291/build_script_build-a33700840d269291`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/tokei-b4826379cdc5a3b4/build-script-build`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/build/tokei-b4826379cdc5a3b4/build_script_build-b4826379cdc5a3b4`\n- **library_shared** (riscv64): `/workspace/repos/tokei/target/release/deps/libclap_derive-0328ec1bf4f570ff.so`\n- **library_shared** (riscv64): `/workspace/repos/tokei/target/release/deps/libderive_arbitrary-3805b9dbd0498856.so`\n- **library_shared** (riscv64): `/workspace/repos/tokei/target/release/deps/libpest_derive-fb17bf35a65e546c.so`\n- **library_shared** (riscv64): `/workspace/repos/tokei/target/release/deps/libserde_derive-181a944d3777dac7.so`\n- **library_shared** (riscv64): `/workspace/repos/tokei/target/release/deps/libslug-e916b2f2b5585844.so`\n- **library_shared** (riscv64): `/workspace/repos/tokei/target/release/deps/libthiserror_impl-e075061e3f75bec9.so`\n- **library_shared** (riscv64): `/workspace/repos/tokei/target/release/deps/libzerocopy_derive-0f0a127b2f145991.so`\n- **binary** (riscv64): `/workspace/repos/tokei/target/release/deps/tokei-b806c433064c5622`\n\n\n**Artifact verification:** verified: 47 riscv64 ELF build output(s) verified by header\n\n**Package tests (not gating):** skipped: disabled, or no time left in the run budget\n",
+        "verification": {
+          "status": "verified",
+          "reason": "47 riscv64 ELF build output(s) verified by header",
+          "source_commit": "c14f744716272fadeb27a74443cdffa0af35f82f"
+        },
+        "layout": {
+          "has_main": false
         }
       }
     }

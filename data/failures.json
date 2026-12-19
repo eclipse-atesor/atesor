@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "packages": {
+    "micromamba-releases": {
+      "alpine-riscv64": {
+        "modulenotfounderror: no module named 'packaging'": [
+          {
+            "strategy": "Install pip and the 'packaging' Python module required by fetch_release.py",
+            "commands": [
+              "cd /workspace/repos/micromamba-releases && apk update"
+            ],
+            "error_after": "ModuleNotFoundError: No module named 'packaging'",
+            "date": "2026-12-19"
+          }
+        ]
+      }
+    }
+  }
+}
