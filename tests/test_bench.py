@@ -772,10 +772,6 @@ class TestMeasure(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestRunnerInfrastructureFault(unittest.TestCase):
     """A dead session gives one more runner session, never a result."""
 
@@ -806,3 +802,7 @@ class TestRunnerInfrastructureFault(unittest.TestCase):
         result, ensure = self._run([(255, payload, "", 5.0)])
         self.assertEqual(result, {"runs": [2]})
         ensure.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

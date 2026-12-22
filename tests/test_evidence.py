@@ -327,10 +327,6 @@ class TestCutText(unittest.TestCase):
         self.assertEqual(cut_text("short", 100), "short")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestGoDownloadNoise(unittest.TestCase):
     """Go's "go: downloading" progress lines are never the error."""
 
@@ -426,3 +422,7 @@ class TestErrorLineChoice(unittest.TestCase):
             "directory",
         )
         self.assertEqual(first_error_line(message, skip=lambda line: True), "")
+
+
+if __name__ == "__main__":
+    unittest.main()

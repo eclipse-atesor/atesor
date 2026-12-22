@@ -108,10 +108,6 @@ class TestApplyShard(unittest.TestCase):
         self.assertEqual(sizes, [1, 1, 1, 0, 0])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestMissingPkgsApplyShard(unittest.TestCase):
     """missing_pkgs._apply_shard must match batch_test._apply_shard.
 
@@ -158,3 +154,7 @@ class TestMissingPkgsApplyShard(unittest.TestCase):
                             missing_pkgs._apply_shard(names, i, total)
                         )
                     self.assertEqual(rebuilt, names)
+
+
+if __name__ == "__main__":
+    unittest.main()

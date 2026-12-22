@@ -1503,10 +1503,6 @@ class TestFixCommandRejectionNamesTheCommand(unittest.TestCase):
         self.assertIn("`apt-get update && apt-get install x`", reason)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestContainedWriteCommand(unittest.TestCase):
     """The fixer write resolves symlinks and refuses escapes from the repo."""
 
@@ -1990,7 +1986,6 @@ class TestBuildPlanTestCommands(unittest.TestCase):
 
     def test_drop_keeps_build_steps_and_renumbers(self) -> None:
         from src.graph import drop_test_commands
-        from src.state import BuildPhase
 
         phases = [
             BuildPhase(1, "setup", ["apt-get update"]),
@@ -2322,3 +2317,7 @@ class TestBatchPackageTests(unittest.TestCase):
             outcome = graph._run_package_tests(self.state)
         self.assertIn("go test -timeout 570s", outcome["command"])
         self.assertIn("-timeout", run.call_args.args[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

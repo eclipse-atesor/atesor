@@ -195,8 +195,6 @@ def _ensure_riscv64_binfmt() -> bool:
         fix documented in Docker's multi-arch guides). If that fails,
         the caller prints the manual command.
     """
-    import subprocess
-
     binfmt_path = "/proc/sys/fs/binfmt_misc/qemu-riscv64"
     if os.path.exists(binfmt_path):
         try:

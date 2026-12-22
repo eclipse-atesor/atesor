@@ -2665,10 +2665,6 @@ class TestCurateBeforeSummary(unittest.TestCase):
         curate.assert_called_once()
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestBuilderCMakeCacheCleanup(unittest.TestCase):
     """The stale build/ removal must target the container path."""
 
@@ -2889,7 +2885,6 @@ class TestOptimizeNode(unittest.TestCase):
     def test_agent_asks_the_other_role_after_a_timeout(self) -> None:
         """Harness code gets a long timeout and a second set of models."""
         from src import graph
-        from src.llm_helpers import LLMCallOutcome
 
         state = self._state()
         pools = {
@@ -2946,7 +2941,6 @@ class TestOptimizeNode(unittest.TestCase):
     def test_agent_uses_the_validated_llm_call(self) -> None:
         """The agent's question goes through llm_call_with_validation."""
         from src import graph
-        from src.llm_helpers import LLMCallOutcome
 
         state = self._state()
         pools = {
@@ -2999,7 +2993,6 @@ class TestOptimizeNode(unittest.TestCase):
     def test_the_agent_stops_at_the_cost_cap(self) -> None:
         """One workload source can ask 8 rounds; the step has a cap."""
         from src import graph
-        from src.llm_helpers import LLMCallOutcome
 
         state = self._state()
         outcome = LLMCallOutcome(
@@ -4846,3 +4839,7 @@ class TestDataEffectRecord(unittest.TestCase):
         with mock.patch.object(graph, "log_data_effect") as log:
             graph._log_data_effect(state)
         self.assertEqual(log.call_args.args[0]["builds"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

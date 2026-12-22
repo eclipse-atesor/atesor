@@ -28,8 +28,8 @@ Thanks for your interest in improving Atesor AI. This guide covers how to set up
 ## Development setup
 
 ```bash
-git clone https://github.com/akifejaz/atesor-ai
-cd atesor-ai
+git clone https://github.com/eclipse-atesor/atesor
+cd atesor
 pip install -r requirements.txt
 cp .env-example .env   # add your API key
 sh .github/scripts/setup_git_merge_driver.sh

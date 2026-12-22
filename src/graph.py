@@ -569,8 +569,6 @@ def agent_node(role: AgentRole) -> Callable:
 
     def decorator(func: Callable) -> Callable:
         def wrapper(state: AgentState) -> AgentState:
-            import time
-
             state.current_agent = role
             logger.info(f"Node Started: {role.value}")
 
@@ -1630,9 +1628,8 @@ def validate_build_plan(plan: BuildPlan) -> tuple[bool, str]:
                 or stripped.startswith("apt install")
             ):
                 parts = stripped.split()
-                # apk add <pkgs> / apt-get install <pkgs>
-                skip = 2 if stripped.startswith("apk") else 2
-                pkg_names = [p for p in parts[skip:] if not p.startswith("-")]
+                # apk add <pkgs> / apt-get install <pkgs> / apt install <pkgs>
+                pkg_names = [p for p in parts[2:] if not p.startswith("-")]
                 for pkg in pkg_names:
                     if pkg in go_subcommands:
                         return False, (
@@ -1647,17 +1644,6 @@ def validate_build_plan(plan: BuildPlan) -> tuple[bool, str]:
                         False,
                         f"Bad cmake command (would create nested "
                         f"build dir): '{cmd}'",
-                    )
-                # `cd build && cmake -S . -B build` nests a build/build
-                # directory that later `cd build` steps never find.
-                if (
-                    "cd build &&" in cmd
-                    and "cmake -S" in cmd
-                    and "-B build" in cmd
-                ):
-                    return (
-                        False,
-                        f"Bad cmake pattern (creates build/build): '{cmd}'",
                     )
 
     return True, ""
@@ -4107,8 +4093,6 @@ def validate_fix_command(command: str) -> tuple[bool, str]:
         (r">\s*$", "Cannot truncate files with empty redirect"),
         (r'echo\s+""?\s*>\s*', "Cannot overwrite files with empty content"),
     ]
-
-    import re
 
     for pattern, reason in dangerous_patterns:
         if re.search(pattern, command, re.IGNORECASE):

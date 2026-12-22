@@ -1700,10 +1700,6 @@ class TestWhitelistGaps(unittest.TestCase):
         self.assertEqual(reason, "Unknown command pattern (not in whitelist)")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestHaskellTools(unittest.TestCase):
     """hadolint needs cabal (blocked in run 80)."""
 
@@ -1810,3 +1806,7 @@ class TestInterruptKillsTheSandboxCommand(unittest.TestCase):
                 tools.execute_command("make -j4", validate=False)
         kill.assert_called_once()
         self.assertTrue(kill.call_args.args[0].startswith("make"))
+
+
+if __name__ == "__main__":
+    unittest.main()

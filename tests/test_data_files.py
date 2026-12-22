@@ -414,10 +414,6 @@ class TestGitMergeGuard(unittest.TestCase):
         self.assertIn("data/recipe_cache.json merge=binary", text.splitlines())
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestLearnedDataMerge(unittest.TestCase):
     """The CI merge keeps every learned example and failed fix."""
 
@@ -513,3 +509,7 @@ class TestLearnedDataMerge(unittest.TestCase):
         self.assertEqual(repos, ["iputils", "jr", "zlib"])
         again = self.script._merge_examples_file(merged, shard_b)
         self.assertEqual(again["examples"], merged["examples"])
+
+
+if __name__ == "__main__":
+    unittest.main()
