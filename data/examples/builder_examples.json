@@ -2115,6 +2115,655 @@
       "id": "builder-auto-152",
       "source": "auto",
       "timestamp": "2026-10-17"
+    },
+    {
+      "name": "Auto: yq build execution",
+      "tags": [
+        "go",
+        "yq"
+      ],
+      "build_system": "go",
+      "repo_name": "yq",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git make"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go mod tidy",
+            "go build -buildvcs=false ."
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from yq.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-153"
+    },
+    {
+      "name": "Auto: zfind build execution",
+      "tags": [
+        "go",
+        "zfind"
+      ],
+      "build_system": "go",
+      "repo_name": "zfind",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go mod tidy",
+            "go build -buildvcs=false ./cmd/zfind"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from zfind.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-154"
+    },
+    {
+      "name": "Auto: zfxtop build execution",
+      "tags": [
+        "go",
+        "zfxtop"
+      ],
+      "build_system": "go",
+      "repo_name": "zfxtop",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go mod tidy",
+            "go build -buildvcs=false ./cmd/zfxtop"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from zfxtop.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-155"
+    },
+    {
+      "name": "Auto: sshpiper build execution",
+      "tags": [
+        "go",
+        "sshpiper"
+      ],
+      "build_system": "go",
+      "repo_name": "sshpiper",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ./cmd/sshpiperd-webadmin"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from sshpiper.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-156"
+    },
+    {
+      "name": "Auto: stree build execution",
+      "tags": [
+        "go",
+        "stree"
+      ],
+      "build_system": "go",
+      "repo_name": "stree",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ."
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from stree.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-157"
+    },
+    {
+      "name": "Auto: surf build execution",
+      "tags": [
+        "go",
+        "surf"
+      ],
+      "build_system": "go",
+      "repo_name": "surf",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ./cmd/surf"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from surf.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-158"
+    },
+    {
+      "name": "Auto: dav1d build execution",
+      "tags": [
+        "meson",
+        "dav1d"
+      ],
+      "build_system": "meson",
+      "repo_name": "dav1d",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update",
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends meson",
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ninja-build",
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential",
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config"
+          ]
+        },
+        {
+          "name": "configure",
+          "commands": [
+            "cd /workspace/repos/dav1d && meson setup build --buildtype=release -Db_ndebug=if-release -Denable_tests=false"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cd /workspace/repos/dav1d && ninja -C build"
+          ]
+        }
+      ],
+      "timeout_recommendation": "600s",
+      "reasoning": "Auto-learned build execution from dav1d.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-159"
+    },
+    {
+      "name": "Auto: flac build execution",
+      "tags": [
+        "cmake",
+        "flac"
+      ],
+      "build_system": "cmake",
+      "repo_name": "flac",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update",
+            "apt-get install -y --no-install-recommends cmake",
+            "apt-get install -y --no-install-recommends build-essential",
+            "apt-get install -y --no-install-recommends libogg-dev",
+            "apt-get install -y --no-install-recommends pkg-config"
+          ]
+        },
+        {
+          "name": "configure",
+          "commands": [
+            "mkdir -p build && cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DWITH_OGG=ON -DENABLE_MULTITHREADING=ON -DBUILD_CXXLIBS=ON -DBUILD_PROGRAMS=ON -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=OFF -DBUILD_DOCS=OFF -DINSTALL_MANPAGES=OFF"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cd build && cmake --build . -j$(nproc)"
+          ]
+        }
+      ],
+      "timeout_recommendation": "600s",
+      "reasoning": "Auto-learned build execution from flac.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-160"
+    },
+    {
+      "name": "Auto: xray-knife build execution",
+      "tags": [
+        "go",
+        "xray-knife"
+      ],
+      "build_system": "go",
+      "repo_name": "xray-knife",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ."
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from xray-knife.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-161"
+    },
+    {
+      "name": "Auto: wait4x build execution",
+      "tags": [
+        "go",
+        "wait4x"
+      ],
+      "build_system": "go",
+      "repo_name": "wait4x",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go mod tidy",
+            "go build -buildvcs=false ./cmd/wait4x"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from wait4x.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-162"
+    },
+    {
+      "name": "Auto: gosec build execution",
+      "tags": [
+        "go",
+        "gosec"
+      ],
+      "build_system": "go",
+      "repo_name": "gosec",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go mod tidy",
+            "env GOMAXPROCS=1 go build -p 1 -buildvcs=false ./cmd/gosec"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from gosec.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-163"
+    },
+    {
+      "name": "Auto: kubo build execution",
+      "tags": [
+        "go",
+        "kubo"
+      ],
+      "build_system": "go",
+      "repo_name": "kubo",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ./cmd/ipfs"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from kubo.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-164"
+    },
+    {
+      "name": "Auto: melange build execution",
+      "tags": [
+        "go",
+        "melange"
+      ],
+      "build_system": "go",
+      "repo_name": "melange",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update && apt-get install -y --no-install-recommends git"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go mod tidy",
+            "env GOMAXPROCS=1 go build -p 1 -buildvcs=false ."
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from melange.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-165"
+    },
+    {
+      "name": "Auto: cargo-quickinstall build execution",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apt-get update",
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential",
+            "rustc --version && cargo --version"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cd /workspace/repos/cargo-quickinstall && cargo build --release --locked -p cargo-quickinstall"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from cargo-quickinstall.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-166"
+    },
+    {
+      "name": "Auto: pacaptr build execution",
+      "tags": [
+        "cargo",
+        "pacaptr"
+      ],
+      "build_system": "cargo",
+      "repo_name": "pacaptr",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update && apk add rust"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cargo build --release"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from pacaptr.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-167"
+    },
+    {
+      "name": "Auto: cargo-quickinstall build execution",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update",
+            "apk add build-base"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cargo build --release --locked",
+            "ls -l target/release/cargo-quickinstall"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from cargo-quickinstall.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-168"
+    },
+    {
+      "name": "Auto: cargo-unlock build execution",
+      "tags": [
+        "cargo",
+        "cargo-unlock"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-unlock",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update",
+            "apk add build-base",
+            "apk add cargo"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "env CARGO_BUILD_JOBS=1 cargo build -j 1 --release"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from cargo-unlock.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-169"
+    },
+    {
+      "name": "Auto: diffutils build execution",
+      "tags": [
+        "cargo",
+        "diffutils"
+      ],
+      "build_system": "cargo",
+      "repo_name": "diffutils",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update && apk add rust"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cargo build --release"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from diffutils.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-170"
+    },
+    {
+      "name": "Auto: hexyl build execution",
+      "tags": [
+        "cargo",
+        "hexyl"
+      ],
+      "build_system": "cargo",
+      "repo_name": "hexyl",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update",
+            "apk add rust cargo build-base",
+            "rustc --version && cargo --version"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "cd /workspace/repos/hexyl && cargo build --release --locked"
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from hexyl.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-171"
+    },
+    {
+      "name": "Auto: onctl build execution",
+      "tags": [
+        "go",
+        "onctl"
+      ],
+      "build_system": "go",
+      "repo_name": "onctl",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update && apk add git go"
+          ]
+        },
+        {
+          "name": "go_prepare_build",
+          "commands": [
+            "go build -buildvcs=false ."
+          ]
+        }
+      ],
+      "timeout_recommendation": "120s",
+      "reasoning": "Auto-learned build execution from onctl.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-172"
+    },
+    {
+      "name": "Auto: catatonit build execution",
+      "tags": [
+        "autotools",
+        "catatonit"
+      ],
+      "build_system": "autotools",
+      "repo_name": "catatonit",
+      "phases": [
+        {
+          "name": "setup",
+          "commands": [
+            "apk update && apk add build-base automake autoconf libtool pkgconf linux-headers"
+          ]
+        },
+        {
+          "name": "configure",
+          "commands": [
+            "./configure"
+          ]
+        },
+        {
+          "name": "build",
+          "commands": [
+            "make -j$(nproc)"
+          ]
+        }
+      ],
+      "timeout_recommendation": "600s",
+      "reasoning": "Auto-learned build execution from catatonit.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "builder-auto-173"
     }
   ]
 }

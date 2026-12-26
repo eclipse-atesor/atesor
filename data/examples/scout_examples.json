@@ -2663,6 +2663,826 @@
       "id": "scout-auto-149",
       "source": "auto",
       "timestamp": "2026-10-17"
+    },
+    {
+      "name": "Auto: yq (go)",
+      "tags": [
+        "go",
+        "yq"
+      ],
+      "build_system": "go",
+      "repo_name": "yq",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": ".",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git make"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go mod tidy",
+              "go build -buildvcs=false ."
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful yq build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-150"
+    },
+    {
+      "name": "Auto: zfind (go)",
+      "tags": [
+        "go",
+        "zfind"
+      ],
+      "build_system": "go",
+      "repo_name": "zfind",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/zfind",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go mod tidy",
+              "go build -buildvcs=false ./cmd/zfind"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful zfind build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-151"
+    },
+    {
+      "name": "Auto: zfxtop (go)",
+      "tags": [
+        "go",
+        "zfxtop"
+      ],
+      "build_system": "go",
+      "repo_name": "zfxtop",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/zfxtop",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go mod tidy",
+              "go build -buildvcs=false ./cmd/zfxtop"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful zfxtop build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-152"
+    },
+    {
+      "name": "Auto: sshpiper (go)",
+      "tags": [
+        "go",
+        "sshpiper"
+      ],
+      "build_system": "go",
+      "repo_name": "sshpiper",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/sshpiperd-webadmin",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ./cmd/sshpiperd-webadmin"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful sshpiper build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-153"
+    },
+    {
+      "name": "Auto: stree (go)",
+      "tags": [
+        "go",
+        "stree"
+      ],
+      "build_system": "go",
+      "repo_name": "stree",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": ".",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ."
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful stree build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-154"
+    },
+    {
+      "name": "Auto: surf (go)",
+      "tags": [
+        "go",
+        "surf"
+      ],
+      "build_system": "go",
+      "repo_name": "surf",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/surf",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ./cmd/surf"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful surf build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-155"
+    },
+    {
+      "name": "Auto: dav1d (meson)",
+      "tags": [
+        "meson",
+        "dav1d"
+      ],
+      "build_system": "meson",
+      "repo_name": "dav1d",
+      "trigger": {
+        "build_system": "meson",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "meson",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update",
+              "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends meson",
+              "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ninja-build",
+              "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential",
+              "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config"
+            ]
+          },
+          {
+            "name": "configure",
+            "commands": [
+              "cd /workspace/repos/dav1d && meson setup build --buildtype=release -Db_ndebug=if-release -Denable_tests=false"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cd /workspace/repos/dav1d && ninja -C build"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful dav1d build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-156"
+    },
+    {
+      "name": "Auto: flac (cmake)",
+      "tags": [
+        "cmake",
+        "flac"
+      ],
+      "build_system": "cmake",
+      "repo_name": "flac",
+      "trigger": {
+        "build_system": "cmake",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cmake",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update",
+              "apt-get install -y --no-install-recommends cmake",
+              "apt-get install -y --no-install-recommends build-essential",
+              "apt-get install -y --no-install-recommends libogg-dev",
+              "apt-get install -y --no-install-recommends pkg-config"
+            ]
+          },
+          {
+            "name": "configure",
+            "commands": [
+              "mkdir -p build && cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DWITH_OGG=ON -DENABLE_MULTITHREADING=ON -DBUILD_CXXLIBS=ON -DBUILD_PROGRAMS=ON -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=OFF -DBUILD_DOCS=OFF -DINSTALL_MANPAGES=OFF"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cd build && cmake --build . -j$(nproc)"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful flac build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-157"
+    },
+    {
+      "name": "Auto: xray-knife (go)",
+      "tags": [
+        "go",
+        "xray-knife"
+      ],
+      "build_system": "go",
+      "repo_name": "xray-knife",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": ".",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ."
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful xray-knife build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-158"
+    },
+    {
+      "name": "Auto: wait4x (go)",
+      "tags": [
+        "go",
+        "wait4x"
+      ],
+      "build_system": "go",
+      "repo_name": "wait4x",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/wait4x",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go mod tidy",
+              "go build -buildvcs=false ./cmd/wait4x"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful wait4x build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-159"
+    },
+    {
+      "name": "Auto: gosec (go)",
+      "tags": [
+        "go",
+        "gosec"
+      ],
+      "build_system": "go",
+      "repo_name": "gosec",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/gosec",
+        "module_dir": "",
+        "has_cgo": false,
+        "build_env": {
+          "GOMAXPROCS": "1"
+        }
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go mod tidy",
+              "env GOMAXPROCS=1 go build -p 1 -buildvcs=false ./cmd/gosec"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful gosec build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-160"
+    },
+    {
+      "name": "Auto: kubo (go)",
+      "tags": [
+        "go",
+        "kubo"
+      ],
+      "build_system": "go",
+      "repo_name": "kubo",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": "./cmd/ipfs",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ./cmd/ipfs"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful kubo build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-161"
+    },
+    {
+      "name": "Auto: melange (go)",
+      "tags": [
+        "go",
+        "melange"
+      ],
+      "build_system": "go",
+      "repo_name": "melange",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": ".",
+        "module_dir": "",
+        "has_cgo": false,
+        "build_env": {
+          "GOMAXPROCS": "1"
+        }
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update && apt-get install -y --no-install-recommends git"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go mod tidy",
+              "env GOMAXPROCS=1 go build -p 1 -buildvcs=false ."
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful melange build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-162"
+    },
+    {
+      "name": "Auto: cargo-quickinstall (cargo)",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apt-get update",
+              "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential",
+              "rustc --version && cargo --version"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cd /workspace/repos/cargo-quickinstall && cargo build --release --locked -p cargo-quickinstall"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful cargo-quickinstall build.",
+      "sandbox": "debian-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-163"
+    },
+    {
+      "name": "Auto: pacaptr (cargo)",
+      "tags": [
+        "cargo",
+        "pacaptr"
+      ],
+      "build_system": "cargo",
+      "repo_name": "pacaptr",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update && apk add rust"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cargo build --release"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful pacaptr build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-164"
+    },
+    {
+      "name": "Auto: cargo-quickinstall (cargo)",
+      "tags": [
+        "cargo",
+        "cargo-quickinstall"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-quickinstall",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update",
+              "apk add build-base"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cargo build --release --locked",
+              "ls -l target/release/cargo-quickinstall"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful cargo-quickinstall build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-165"
+    },
+    {
+      "name": "Auto: cargo-unlock (cargo)",
+      "tags": [
+        "cargo",
+        "cargo-unlock"
+      ],
+      "build_system": "cargo",
+      "repo_name": "cargo-unlock",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false,
+        "build_env": {
+          "CARGO_BUILD_JOBS": "1"
+        }
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update",
+              "apk add build-base",
+              "apk add cargo"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "env CARGO_BUILD_JOBS=1 cargo build -j 1 --release"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful cargo-unlock build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-166"
+    },
+    {
+      "name": "Auto: diffutils (cargo)",
+      "tags": [
+        "cargo",
+        "diffutils"
+      ],
+      "build_system": "cargo",
+      "repo_name": "diffutils",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update && apk add rust"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cargo build --release"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful diffutils build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-167"
+    },
+    {
+      "name": "Auto: hexyl (cargo)",
+      "tags": [
+        "cargo",
+        "hexyl"
+      ],
+      "build_system": "cargo",
+      "repo_name": "hexyl",
+      "trigger": {
+        "build_system": "cargo",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "cargo",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update",
+              "apk add rust cargo build-base",
+              "rustc --version && cargo --version"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "cd /workspace/repos/hexyl && cargo build --release --locked"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful hexyl build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-168"
+    },
+    {
+      "name": "Auto: onctl (go)",
+      "tags": [
+        "go",
+        "onctl"
+      ],
+      "build_system": "go",
+      "repo_name": "onctl",
+      "trigger": {
+        "build_system": "go",
+        "has_main": true,
+        "main_path": ".",
+        "module_dir": "",
+        "has_cgo": false
+      },
+      "plan": {
+        "build_system": "go",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update && apk add git go"
+            ]
+          },
+          {
+            "name": "go_prepare_build",
+            "commands": [
+              "go build -buildvcs=false ."
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful onctl build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-169"
+    },
+    {
+      "name": "Auto: catatonit (autotools)",
+      "tags": [
+        "autotools",
+        "catatonit"
+      ],
+      "build_system": "autotools",
+      "repo_name": "catatonit",
+      "trigger": {
+        "build_system": "autotools",
+        "has_main": false
+      },
+      "plan": {
+        "build_system": "autotools",
+        "phases": [
+          {
+            "name": "setup",
+            "commands": [
+              "apk update && apk add build-base automake autoconf libtool pkgconf linux-headers"
+            ]
+          },
+          {
+            "name": "configure",
+            "commands": [
+              "./configure"
+            ]
+          },
+          {
+            "name": "build",
+            "commands": [
+              "make -j$(nproc)"
+            ]
+          }
+        ]
+      },
+      "reasoning": "Auto-learned from successful catatonit build.",
+      "sandbox": "alpine-riscv64",
+      "source": "auto",
+      "timestamp": "2026-12-26",
+      "id": "scout-auto-170"
     }
   ]
 }
